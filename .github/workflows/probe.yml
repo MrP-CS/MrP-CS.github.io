@@ -1,0 +1,16 @@
+name: Probe public YouTube feeds
+on:
+  push:
+    branches: [probe-youtube]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "channel_id=UCjn7G985Gz5Zer-P7McCRtg" "playlist_id=UULFjn7G985Gz5Zer-P7McCRtg" "playlist_id=UUSHjn7G985Gz5Zer-P7McCRtg" "playlist_id=PLdSl49ZcW0RM"; do
+            for n in 1 2 3; do curl -s -o f.xml -w "$u %{http_code} %{size_download}\n" "https://www.youtube.com/feeds/videos.xml?$u"; sleep 2; done
+            grep -c "<entry>" f.xml || true; grep -oE '<(title|yt:videoId|published)>[^<]*|<link rel="alternate" href="[^"]*' f.xml | head -9
+          done
+          sed -n '/<entry>/,/<\/entry>/p' f.xml | head -40
+          curl -s "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=rmZkr0S8Pi8"; echo
