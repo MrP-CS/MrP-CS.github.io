@@ -486,6 +486,10 @@ def watch_pages():
             if c == "gcse-python":
                 student, teacher = episode_files(v["lesson_number"])
                 right += f"<h2>Files for this episode</h2>{file_list(student)}<h2>For teachers</h2>{file_list(teacher)}"
+            files = [r["url"] for r in v["resources"] or [] if r["type"] == "files"]
+            if files and not sheet(v):
+                right += "<h2>Free files for this video</h2><ul class=plain>" + "".join(
+                    f'<li><a href="{e(u)}">{file_label(u)}</a></li>' for u in files) + "</ul>"
             if sheet(v):
                 right += (f'<h2>For teachers</h2><p><a href="{p.u(sheet(v))}">Teacher sheet (PDF)</a></p>'
                           '<p class="note">Pause points, practice questions with answers and marking guidance, and follow-up tasks. The questions and guidance are not from OCR.</p>')
@@ -509,6 +513,13 @@ def watch_pages():
             nb = [(path_of(x), x["short_title"]) if x else None for x in around]
             p.write(p.head(v["short_title"], badge=badge),
                     f'<div class="wrap watch"><div>{left}{pub}</div><aside aria-label="About this video">{right}</aside></div>' + pager(p, *nb, "video"))
+
+
+def file_label(url):
+    if url == PACKS:
+        return "Revision pack, answers and teacher guide"
+    name = url.rstrip("/").split("/")[-1]
+    return e(sentence(re.sub(r"\.\w+$", "", name).replace("-", " "))[:-1] + (f" ({name.rsplit('.', 1)[1].upper()})" if "." in name else ""))
 
 
 def ocr_name(url):
@@ -546,6 +557,7 @@ def python_page():
                    f'<a class="btn" href="{p.u(path_of(eps[0]))}">Start episode 1</a><a href="{PY}">Get the course files</a>' + playlist_link(c), "PY"), main)
 
 
+PACKS = "https://mrp-cs.github.io/complete-revision/"  # published separately, not from this repository
 SHEETS = json.loads((ROOT / "data/teacher_sheets.json").read_text("utf-8"))
 
 
@@ -588,6 +600,9 @@ def teacher_pages():
     p = Page("teachers/", "Computer science videos for teachers | Mr P Computer Science",
              "How to use Mr P Computer Science videos for lessons, homework and cover. Includes a free Teacher Resource Guide and a video map for KS3 and OCR J277. Free, no sign-up.",
              crumbs=[("", "Home")])
+    whole = [v for v in REVISION if any(r["url"] == PACKS for r in v["resources"] or [])]
+    packs = (f'<section class="wrap sec"><h2>Whole-paper revision packs</h2><p>A pack to write in, the answers and a teacher guide, made to go with {" and ".join(f"<a href={chr(34)}{p.u(path_of(v))}{chr(34)}>the {COURSES[v["course"]][4]} revision video</a>" for v in whole)}. '
+             f'<a href="{PACKS}">Get the free files</a>.</p></section>\n') if whole else ""
     sheets = "".join(f'<li><a href="{p.u(sheet(v))}">{e(v["short_title"])}<span class="vh"> teacher sheet (PDF)</span></a></li>' for v in LESSONS["exam-technique"] if sheet(v))
     guide = "teachers/mr-p-computer-science-teacher-resource-guide.pdf"
     size = (ROOT / "static" / guide).stat().st_size / 1e6
@@ -598,7 +613,7 @@ def teacher_pages():
 <div><h3><a href="{p.u('teachers/video-map/')}">Curriculum video map</a></h3><p>Every lesson video by unit or J277 specification point, on one page you can print or download as a spreadsheet.</p></div>
 <div><h3><a href="{p.u('videos/')}">Find a video</a></h3><p>Search by topic, key word or specification reference, such as 1.2.4.</p></div>
 <div><h3><a href="{PY}">Python course files</a></h3><p>Teacher guides, starter code, challenge sheets and explained solutions for all {SITE['python_episodes_planned']} episodes.</p></div></div></section>
-<section class="wrap sec exam-technique" id="exam-sheets"><h2>Exam technique teacher sheets</h2><p>One PDF for each exam technique video, with pause points, practice questions, answers, marking guidance and follow-up tasks. The questions and marking guidance were written for these videos and are not from OCR.</p><ul class="plain">{sheets}</ul></section>
+{packs}<section class="wrap sec exam-technique" id="exam-sheets"><h2>Exam technique teacher sheets</h2><p>One PDF for each exam technique video, with pause points, practice questions, answers, marking guidance and follow-up tasks. The questions and marking guidance were written for these videos and are not from OCR.</p><ul class="plain">{sheets}</ul></section>
 <section class="wrap sec"><h2>Ways to use them</h2><div class="cols">
 <div><h3>In the lesson</h3><p>Most videos are under four minutes, so one works as a starter or to explain a single idea. Pause before the answer and ask the class.</p></div>
 <div><h3>For homework</h3><p>Set the page for one video. {quizzes} of them have a homework quiz on Blooket that you can copy for your own class.</p></div>

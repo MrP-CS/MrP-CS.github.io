@@ -12216,7 +12216,13 @@
    ],
    "playlist_ids": [],
    "related_short_ids": [],
-   "resources": [],
+   "resources": [
+    {
+     "type": "files",
+     "label": "Files for this video",
+     "url": "https://mrp-cs.github.io/complete-revision/"
+    }
+   ],
    "published_at": "2026-12-29T12:35:30+00:00",
    "duration_seconds": 3868,
    "learning_objectives": []

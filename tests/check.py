@@ -85,6 +85,9 @@ for n in docs:
     docs[n] = Doc(n)
 
 external = set()
+# On the same domain but published from other repositories, so requested with --live instead of looked for in dist/.
+elsewhere = {r["url"] for v in CAT["videos"] for r in v.get("resources") or [] if r["type"] == "files"
+             and not (DIST / r["url"].removeprefix(SITE["base_url"])).is_file()}
 for n, d in docs.items():
     base = SITE["base_url"] + n
     if d.lang != "en-GB":
@@ -104,7 +107,7 @@ for n, d in docs.items():
             json.loads(block)
     for href in d.links:
         url, frag = urllib.parse.urldefrag(urllib.parse.urljoin(base, href))
-        if url.startswith(SITE["python_site"]) or not url.startswith(SITE["base_url"]):
+        if url in elsewhere or url.startswith(SITE["python_site"]) or not url.startswith(SITE["base_url"]):
             external.add(url)
             continue
         rel = urllib.parse.urlsplit(url.removeprefix(SITE["base_url"])).path
@@ -177,7 +180,7 @@ if "--live" in sys.argv:
                     return bad("live", f"{u} {err}")
             time.sleep(wait)
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        list(pool.map(head, sorted(x for x in external if x.startswith(SITE["python_site"]))))
+        list(pool.map(head, sorted(x for x in external if x in elsewhere or x.startswith(SITE["python_site"]))))
 
 print(f"{len(docs)} pages, {len(external)} external links")
 if problems:

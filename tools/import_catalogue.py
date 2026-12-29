@@ -68,6 +68,12 @@ def main(src, refresh=False):
     ids = {v["id"] for v in videos}
     now = json.loads((ROOT / "data" / "catalogue.json").read_text("utf-8"))["videos"]
     videos += [v for v in now if v["id"] not in ids and (v.get("found_in") == "feed" or v.get("hidden"))]
+    # The shared catalogue doesn't record files hosted on mrp-cs.github.io, so keep the ones already here.
+    files = {v["id"]: [r for r in v.get("resources") or [] if r["type"] == "files"] for v in now}
+    for v in videos:
+        have = {r["url"] for r in v.get("resources") or []}
+        if more := [r for r in files.get(v["id"], []) if r["url"] not in have]:
+            v["resources"] = (v["resources"] or []) + more
     hidden = {v["id"] for v in now if v.get("hidden")}
     for v in videos:
         if v["id"] in hidden:

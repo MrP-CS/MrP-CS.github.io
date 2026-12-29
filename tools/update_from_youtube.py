@@ -100,6 +100,19 @@ def place(title, site):
     return "The title doesn’t say which course and topic it belongs to"
 
 
+OWN_PAGES = {"", "ks3", "gcse", "python", "exam-technique", "revision", "teachers", "videos", "watch", "about", "privacy",
+             "python-with-mr-p"}  # Python episodes list their course files already
+
+
+def own_files(url):
+    """Is this a download, or a page of downloads, that Mr P hosts outside this site's own pages?"""
+    u = urllib.parse.urlsplit(url)
+    if u.netloc != "mrp-cs.github.io":
+        return False
+    first = u.path.strip("/").split("/")[0]
+    return first not in OWN_PAGES or first != "python-with-mr-p" and u.path.lower().endswith((".pdf", ".zip", ".docx", ".pptx"))
+
+
 def details(text, where):
     """Facts Mr P published in the description."""
     def bullets(part, mark):
@@ -107,11 +120,14 @@ def details(text, where):
     words = re.search(r"^Key words: (.+)$", text, re.M)
     resources = []
     for url in dict.fromkeys(re.findall(r"https://[^\s)]+", text)):
+        url = url.rstrip(".,;:")
         host = urllib.parse.urlsplit(url).netloc
         if host == "dashboard.blooket.com":
             resources.append({"type": "quiz", "label": "Homework quiz (Blooket)", "url": url})
         elif host == "www.ocr.org.uk":
             resources.append({"type": "source", "label": "OCR source document", "url": url})
+        elif own_files(url):
+            resources.append({"type": "files", "label": "Files for this video", "url": url})
     if where["course"] == "gcse-python":
         goals = bullets(text.split("YOU WILL LEARN TO")[-1].split("THE PROGRAM")[0], "•")
     elif where["course"].startswith("year-") or where["kind"] in ("topic_intro", "course_guide"):

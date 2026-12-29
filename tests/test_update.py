@@ -67,6 +67,14 @@ class Update(unittest.TestCase):
                          ("year-7", "Programming in Scratch", ["Count-controlled loops"]))
         self.assertEqual([r["url"] for r in b["resources"]], ["https://dashboard.blooket.com/set/abc"])
 
+    def test_own_files_are_linked(self):
+        base = "https://mrp-cs.github.io/"
+        self.run_update([("NEWNEWNEW01", "Cache | OCR GCSE Computer Science J277 1.1.2",
+                          f"Files: {base}complete-revision/. Sheet {base}teachers/new/a.pdf site {base} and {base}teachers/ "
+                          f"{base}python-with-mr-p/ep01/x.zip https://evil.example/complete-revision/")])
+        self.assertEqual([(r["type"], r["url"]) for r in self.videos()["NEWNEWNEW01"]["resources"]],
+                         [("files", base + "complete-revision/"), ("files", base + "teachers/new/a.pdf")])
+
     def test_unclear_titles_are_held(self):
         titles = ["Channel news", "Quantum | OCR GCSE Computer Science J277 9.9.9", "Knitting | Year 8 Textiles",
                   "Bonus | GCSE Python #19", "Extra | OCR GCSE Computer Science J277 1.1.9"]
