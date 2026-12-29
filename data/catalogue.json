@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T12:54:47+00:00",
+ "generated_at": "2026-12-29T15:37:41+00:00",
  "playlists": [
   {
    "id": "PLdSl49ZcW0RM",
@@ -170,7 +170,8 @@
     "oOY0Cuw1Dtg",
     "s9kbCYx8IW0",
     "Kuc3ntawumk",
-    "gEeZMI_QnLo"
+    "gEeZMI_QnLo",
+    "Af9BgG-siuY"
    ]
   },
   {
@@ -1324,7 +1325,7 @@
    "topic": "Networks",
    "lesson_number": 1,
    "sequence": 13,
-   "summary": "What happens in the second between pressing send and your friend's phone buzzing?",
+   "summary": "What a network is, how messages travel between computers and routers, and what a protocol does.",
    "key_words": [
     "network",
     "stand-alone computer",
@@ -1344,6 +1345,11 @@
      "type": "quiz",
      "label": "Homework quiz (Blooket)",
      "url": "https://dashboard.blooket.com/set/6b09367cd90c0deca2a83c01"
+    },
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/ks3/year-7/networks/"
     }
    ],
    "published_at": "2026-12-02T16:29:11+00:00",
@@ -2009,8 +2015,8 @@
   },
   {
    "id": "PNGKiTrwC2U",
-   "title": "Data or information? Plus where data comes from | Year 7 Spreadsheets",
-   "short_title": "Data or information? Plus where data comes from",
+   "title": "Data vs information: what's the difference? | Year 7 Spreadsheets",
+   "short_title": "Data vs information: what's the difference?",
    "format": "video",
    "kind": "lesson",
    "course": "year-7",
@@ -2020,7 +2026,7 @@
    "topic": "Spreadsheets",
    "lesson_number": 3,
    "sequence": 29,
-   "summary": "Three, one, two, two. What does that mean? On its own, nothing.",
+   "summary": "The difference between data and information, plus primary and secondary sources.",
    "key_words": [
     "data",
     "information",
@@ -2041,6 +2047,11 @@
      "type": "quiz",
      "label": "Homework quiz (Blooket)",
      "url": "https://dashboard.blooket.com/set/6b0939e6dd78391fd5ca130b"
+    },
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/ks3/year-7/spreadsheets/"
     }
    ],
    "published_at": "2026-12-02T16:31:49+00:00",
@@ -7735,7 +7746,7 @@
    "topic": "1.1 Systems architecture",
    "lesson_number": 1,
    "sequence": 3,
-   "summary": "Every app, every game, every message comes down to one tiny job, done billions of times a second.",
+   "summary": "The fetch-execute cycle explained: how the CPU fetches, decodes and executes instructions.",
    "key_words": [
     "CPU",
     "fetch-execute cycle",
@@ -7787,7 +7798,13 @@
    "related_short_ids": [
     "hyvCrpxdn3A"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/gcse/paper-1/1-1-systems-architecture/"
+    }
+   ],
    "published_at": "2026-12-27T09:36:14+00:00",
    "duration_seconds": 166,
    "learning_objectives": []
@@ -7809,7 +7826,7 @@
    "topic": "1.1 Systems architecture",
    "lesson_number": 2,
    "sequence": 4,
-   "summary": "Four parts inside every CPU, each with its own job. Here's who does what.",
+   "summary": "What the control unit, ALU, cache and registers do inside the CPU.",
    "key_words": [
     "CPU",
     "control unit",
@@ -7864,7 +7881,13 @@
    "related_short_ids": [
     "y1F2fiQoDJw"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/gcse/paper-1/1-1-systems-architecture/"
+    }
+   ],
    "published_at": "2026-12-27T09:37:10+00:00",
    "duration_seconds": 190,
    "learning_objectives": []
@@ -8797,7 +8820,7 @@
    "topic": "1.2 Memory and storage",
    "lesson_number": 10,
    "sequence": 18,
-   "summary": "Computers store everything in binary, but we count in denary. So how do you switch between the two?",
+   "summary": "How to convert binary to denary and denary to binary, step by step.",
    "key_words": [
     "binary",
     "denary",
@@ -8852,7 +8875,13 @@
    "related_short_ids": [
     "85UfA3frp5U"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/gcse/paper-1/1-2-memory-and-storage/"
+    }
+   ],
    "published_at": "2026-12-27T09:41:41+00:00",
    "duration_seconds": 200,
    "learning_objectives": []
@@ -8874,7 +8903,7 @@
    "topic": "1.2 Memory and storage",
    "lesson_number": 11,
    "sequence": 19,
-   "summary": "Colour codes, error codes and memory addresses are often written in hexadecimal. But why?",
+   "summary": "How to convert between binary, hexadecimal and denary, and why hex is used.",
    "key_words": [
     "hexadecimal",
     "hex",
@@ -8929,7 +8958,13 @@
    "related_short_ids": [
     "E_pIINJsWq8"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/gcse/paper-1/1-2-memory-and-storage/"
+    }
+   ],
    "published_at": "2026-12-27T09:41:53+00:00",
    "duration_seconds": 204,
    "learning_objectives": []
@@ -8951,7 +8986,7 @@
    "topic": "1.2 Memory and storage",
    "lesson_number": 12,
    "sequence": 20,
-   "summary": "Computers add numbers in binary all the time. But what happens when the answer is too big to fit?",
+   "summary": "How to add two 8-bit binary numbers, and what an overflow error is.",
    "key_words": [
     "binary addition",
     "carry",
@@ -9000,7 +9035,13 @@
    "related_short_ids": [
     "p4PjYdHS3tg"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/gcse/paper-1/1-2-memory-and-storage/"
+    }
+   ],
    "published_at": "2026-12-27T09:42:05+00:00",
    "duration_seconds": 215,
    "learning_objectives": []
@@ -9022,7 +9063,7 @@
    "topic": "1.2 Memory and storage",
    "lesson_number": 13,
    "sequence": 21,
-   "summary": "There's a really quick way to multiply or divide a binary number by two. You just slide all the bits along.",
+   "summary": "How binary shifts work: left to multiply, right to divide, and what happens to the bits that are lost.",
    "key_words": [
     "binary shift",
     "left shift",
@@ -9072,7 +9113,13 @@
    "related_short_ids": [
     "mPKlAkBSGSI"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/gcse/paper-1/1-2-memory-and-storage/"
+    }
+   ],
    "published_at": "2026-12-27T09:42:17+00:00",
    "duration_seconds": 195,
    "learning_objectives": []
@@ -12214,9 +12261,16 @@
      "title": "What to do next"
     }
    ],
-   "playlist_ids": [],
+   "playlist_ids": [
+    "PLcehDQ9iJce0"
+   ],
    "related_short_ids": [],
    "resources": [
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/complete-revision/"
+    },
     {
      "type": "files",
      "label": "Files for this video",
@@ -14917,7 +14971,7 @@
    "topic": "2.4 Boolean logic",
    "lesson_number": 1,
    "sequence": 43,
-   "summary": "Deep inside every processor are billions of tiny switches, combined into logic gates. Every decision a computer makes comes down to them.",
+   "summary": "AND, OR and NOT logic gates explained, with their truth tables.",
    "key_words": [
     "logic gates",
     "AND",
@@ -14963,7 +15017,13 @@
    "related_short_ids": [
     "0ssOQcmoj30"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/gcse/paper-2/2-4-boolean-logic/"
+    }
+   ],
    "published_at": "2026-12-27T10:01:06+00:00",
    "duration_seconds": 215,
    "learning_objectives": []
@@ -14985,7 +15045,7 @@
    "topic": "2.4 Boolean logic",
    "lesson_number": 2,
    "sequence": 44,
-   "summary": "A single logic gate can only make a simple decision. But connect a few together, and they can make much more complex ones.",
+   "summary": "How to read a logic diagram and complete its truth table, including one with three inputs.",
    "key_words": [
     "logic diagrams",
     "Boolean expressions",
@@ -15025,7 +15085,13 @@
    "related_short_ids": [
     "rTaRFN-wEuk"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "website",
+     "label": "Page on the Mr P website",
+     "url": "https://mrp-cs.github.io/gcse/paper-2/2-4-boolean-logic/"
+    }
+   ],
    "published_at": "2026-12-27T10:01:18+00:00",
    "duration_seconds": 231,
    "learning_objectives": []
@@ -17103,6 +17169,11 @@
    "related_short_ids": [],
    "resources": [
     {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-01-paper-1-how-to-stop-losing-marks-teacher-sheet.pdf"
+    },
+    {
      "type": "source",
      "label": "OCR source document",
      "url": "https://www.ocr.org.uk/Images/753234-examiners-report-computer-systems.pdf"
@@ -17193,6 +17264,11 @@
    "related_short_ids": [],
    "resources": [
     {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-02-paper-2-how-to-stop-losing-marks-teacher-sheet.pdf"
+    },
+    {
      "type": "source",
      "label": "OCR source document",
      "url": "https://www.ocr.org.uk/Images/753233-examiners-report-computational-thinking-algorithms-and-programming.pdf"
@@ -17276,6 +17352,11 @@
    "related_short_ids": [],
    "resources": [
     {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-03-writing-code-in-section-b-teacher-sheet.pdf"
+    },
+    {
      "type": "source",
      "label": "OCR source document",
      "url": "https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/"
@@ -17352,6 +17433,11 @@
    ],
    "related_short_ids": [],
    "resources": [
+    {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-04-the-8-mark-question-teacher-sheet.pdf"
+    },
     {
      "type": "source",
      "label": "OCR source document",
@@ -17444,6 +17530,11 @@
    "related_short_ids": [],
    "resources": [
     {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-05-command-words-teacher-sheet.pdf"
+    },
+    {
      "type": "source",
      "label": "OCR source document",
      "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf"
@@ -17525,6 +17616,11 @@
    ],
    "related_short_ids": [],
    "resources": [
+    {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-06-faster-at-what-teacher-sheet.pdf"
+    },
     {
      "type": "source",
      "label": "OCR source document",
@@ -17609,6 +17705,11 @@
    "related_short_ids": [],
    "resources": [
     {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-07-calculations-teacher-sheet.pdf"
+    },
+    {
      "type": "source",
      "label": "OCR source document",
      "url": "https://www.ocr.org.uk/Images/753234-examiners-report-computer-systems.pdf"
@@ -17686,6 +17787,11 @@
    ],
    "related_short_ids": [],
    "resources": [
+    {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-08-trace-tables-teacher-sheet.pdf"
+    },
     {
      "type": "source",
      "label": "OCR source document",
@@ -17765,6 +17871,11 @@
    "related_short_ids": [],
    "resources": [
     {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-09-logic-gates-and-truth-tables-teacher-sheet.pdf"
+    },
+    {
      "type": "source",
      "label": "OCR source document",
      "url": "https://www.ocr.org.uk/Images/753233-examiners-report-computational-thinking-algorithms-and-programming.pdf"
@@ -17842,6 +17953,11 @@
    ],
    "related_short_ids": [],
    "resources": [
+    {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-10-sql-in-the-exam-teacher-sheet.pdf"
+    },
     {
      "type": "source",
      "label": "OCR source document",
@@ -17945,6 +18061,11 @@
    "related_short_ids": [],
    "resources": [
     {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-11-ten-pairs-that-get-mixed-up-teacher-sheet.pdf"
+    },
+    {
      "type": "source",
      "label": "OCR source document",
      "url": "https://www.ocr.org.uk/Images/753234-examiners-report-computer-systems.pdf"
@@ -18038,6 +18159,11 @@
    "related_short_ids": [],
    "resources": [
     {
+     "type": "teacher_sheet",
+     "label": "Teacher sheet (PDF)",
+     "url": "https://mrp-cs.github.io/teachers/exam-technique/exam-technique-12-the-final-exam-checklist-teacher-sheet.pdf"
+    },
+    {
      "type": "source",
      "label": "OCR source document",
      "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf"
@@ -18078,8 +18204,8 @@
    "learning_objectives": []
   },
   {
-   "id": "cEXf57cf5BY",
-   "title": "Welcome to Mr P Computer Science | KS3 Computing and OCR GCSE (J277)",
+   "id": "yyPxSHhkdrU",
+   "title": "Welcome to Mr P Computer Science | KS3 Computing, GCSE, Python and Revision",
    "short_title": "Welcome to Mr P Computer Science",
    "format": "video",
    "kind": "channel_trailer",
@@ -18090,16 +18216,15 @@
    "topic": null,
    "lesson_number": null,
    "sequence": 1,
-   "summary": "Computer science explained in short videos, by a practising computer science teacher.",
+   "summary": "Computer science explained in short videos, by a practising computer science teacher. Find your course by its colour: Year 7, Year 8 and Year 9 for KS3 Computing; Paper 1, Paper 2 and Python programming for OCR GCSE Computer Science (J277).",
    "key_words": [],
    "chapters": [],
    "playlist_ids": [],
    "related_short_ids": [],
    "resources": [],
-   "published_at": "2026-12-28T07:46:31+00:00",
-   "duration_seconds": 74,
-   "learning_objectives": [],
-   "hidden": true
+   "published_at": "2026-12-29T12:58:49+00:00",
+   "duration_seconds": 92,
+   "learning_objectives": []
   },
   {
    "id": "DjZ3GW2hh9E",
@@ -19974,8 +20099,8 @@
    "course": "gcse-paper-2"
   },
   {
-   "id": "yyPxSHhkdrU",
-   "title": "Welcome to Mr P Computer Science | KS3 Computing, GCSE, Python and Revision",
+   "id": "cEXf57cf5BY",
+   "title": "Welcome to Mr P Computer Science | KS3 Computing and OCR GCSE (J277)",
    "short_title": "Welcome to Mr P Computer Science",
    "format": "video",
    "kind": "channel_trailer",
@@ -19985,17 +20110,17 @@
    "spec_refs": [],
    "topic": null,
    "lesson_number": null,
-   "sequence": 2,
-   "summary": "Computer science explained in short videos, by a practising computer science teacher. Find your course by its colour: Year 7, Year 8 and Year 9 for KS3 Computing; Paper 1, Paper 2 and Python programming for OCR GCSE Computer Science (J277).",
+   "sequence": 1,
+   "summary": "Computer science explained in short videos, by a practising computer science teacher.",
    "key_words": [],
    "chapters": [],
    "playlist_ids": [],
    "related_short_ids": [],
    "resources": [],
-   "published_at": "2026-12-29T12:58:49+00:00",
-   "duration_seconds": null,
-   "found_in": "feed",
-   "learning_objectives": []
+   "published_at": "2026-12-28T07:46:31+00:00",
+   "duration_seconds": 74,
+   "learning_objectives": [],
+   "hidden": true
   }
  ]
 }
