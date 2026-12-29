@@ -78,7 +78,8 @@ class Doc(HTMLParser):
             self.text += data
 
 
-docs = {str(p.relative_to(DIST)): None for p in sorted(DIST.rglob("*.html"))}
+# The google….html file only proves ownership to Google Search Console. It has no page content.
+docs = {str(p.relative_to(DIST)): None for p in sorted(DIST.rglob("*.html")) if not p.name.startswith("google")}
 for n in docs:
     docs[n] = Doc(n)
 

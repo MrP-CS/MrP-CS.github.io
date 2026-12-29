@@ -33,7 +33,7 @@ Add `--refresh-thumbs` to the first command after thumbnails change on YouTube.
 | `data/held.json` | New videos waiting for a person to place them |
 | `data/slugs.json` | The address of each video's page. An address never changes once it is here, even if the video is retitled |
 | `build.py` | Page templates |
-| `static/` | Styles, script, fonts, logo and thumbnails |
+| `static/` | Styles, script, fonts, logo, thumbnails and the Teacher Resource Guide. Keep `google6ea5c232491532f5.html`: Google Search Console needs it |
 
 ## Rules it follows
 
