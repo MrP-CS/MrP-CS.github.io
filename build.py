@@ -486,6 +486,9 @@ def watch_pages():
             if c == "gcse-python":
                 student, teacher = episode_files(v["lesson_number"])
                 right += f"<h2>Files for this episode</h2>{file_list(student)}<h2>For teachers</h2>{file_list(teacher)}"
+            if sheet(v):
+                right += (f'<h2>For teachers</h2><p><a href="{p.u(sheet(v))}">Teacher sheet (PDF)</a></p>'
+                          '<p class="note">Pause points, practice questions with answers and marking guidance, and follow-up tasks. The questions and guidance are not from OCR.</p>')
             shorts = [SHORTS[s] for s in v["related_short_ids"] or [] if s in SHORTS]
             if shorts:
                 right += "<h2>In under a minute</h2><ul class=plain>" + "".join(
@@ -543,6 +546,14 @@ def python_page():
                    f'<a class="btn" href="{p.u(path_of(eps[0]))}">Start episode 1</a><a href="{PY}">Get the course files</a>' + playlist_link(c), "PY"), main)
 
 
+SHEETS = json.loads((ROOT / "data/teacher_sheets.json").read_text("utf-8"))
+
+
+def sheet(v):
+    """Where this video's teacher sheet is, or None. YouTube descriptions link to these addresses, so keep them."""
+    return f"teachers/exam-technique/{SHEETS[v['id']]}" if v["id"] in SHEETS else None
+
+
 def exam_page():
     c = "exam-technique"
     vids = LESSONS[c]
@@ -550,6 +561,7 @@ def exam_page():
              f"{len(vids)} free videos on OCR GCSE Computer Science exam technique: command words, the 8-mark question, Section B code, trace tables and common mistakes.",
              course=c, crumbs=[("", "Home")], image=vids[0])
     main = f"""<section class="wrap sec"><h2>All {len(vids)} videos</h2>{rows(p, vids)}</section>
+<section class="wrap sec"><h2>For teachers</h2><p>Each video has a free teacher sheet with pause points, practice questions and marking guidance. <a href="{p.u('teachers/')}#exam-sheets">See all the teacher sheets</a>.</p></section>
 <section class="wrap sec end"><h2>Practise with the real thing</h2><p>OCR publishes past papers, mark schemes and examiners’ reports. <a href="{OCR_PAGE}">Find them from OCR’s J277 page</a>.</p></section>"""
     p.write(p.head("Exam Technique Masterclass", "You can know the content and still lose marks. These videos show how marks are won and lost on both papers.", playlist_link(c), "EX"), main)
 
@@ -576,15 +588,17 @@ def teacher_pages():
     p = Page("teachers/", "Computer science videos for teachers | Mr P Computer Science",
              "How to use Mr P Computer Science videos for lessons, homework and cover. Includes a free Teacher Resource Guide and a video map for KS3 and OCR J277. Free, no sign-up.",
              crumbs=[("", "Home")])
+    sheets = "".join(f'<li><a href="{p.u(sheet(v))}">{e(v["short_title"])}<span class="vh"> teacher sheet (PDF)</span></a></li>' for v in LESSONS["exam-technique"] if sheet(v))
     guide = "teachers/mr-p-computer-science-teacher-resource-guide.pdf"
     size = (ROOT / "static" / guide).stat().st_size / 1e6
-    main = f"""<section class="wrap sec"><h2>Teacher Resource Guide</h2><div class="guide"><a href="{p.u(guide)}" tabindex="-1" aria-hidden="true"><img src="{p.u('teachers/guide-cover.webp')}" width="661" height="935" alt=""></a>
+    main = f"""<section class="wrap sec"><h2>Teacher Resource Guide</h2><div class="guide"><a href="{p.u(guide)}" tabindex="-1" aria-hidden="true"><img src="{p.u('teachers/guide-cover.webp')}" width="662" height="936" alt=""></a>
 <div><p>Every KS3 unit and J277 topic with its videos, key words and links, plus ideas for using them in class, homework messages ready to paste, and QR codes for each course.</p><p>It also suggests how the KS3 units match the national curriculum. Check those links against your own scheme.</p>
 <p><a class="btn" href="{p.u(guide)}">Open the guide</a></p><p class="meta">PDF, 18 pages, {size:.1f} MB. December 2026.</p></div></div></section>
 <section class="wrap sec"><h2>Find the right video quickly</h2><div class="cols">
 <div><h3><a href="{p.u('teachers/video-map/')}">Curriculum video map</a></h3><p>Every lesson video by unit or J277 specification point, on one page you can print or download as a spreadsheet.</p></div>
 <div><h3><a href="{p.u('videos/')}">Find a video</a></h3><p>Search by topic, key word or specification reference, such as 1.2.4.</p></div>
 <div><h3><a href="{PY}">Python course files</a></h3><p>Teacher guides, starter code, challenge sheets and explained solutions for all {SITE['python_episodes_planned']} episodes.</p></div></div></section>
+<section class="wrap sec exam-technique" id="exam-sheets"><h2>Exam technique teacher sheets</h2><p>One PDF for each exam technique video, with pause points, practice questions, answers, marking guidance and follow-up tasks. The questions and marking guidance were written for these videos and are not from OCR.</p><ul class="plain">{sheets}</ul></section>
 <section class="wrap sec"><h2>Ways to use them</h2><div class="cols">
 <div><h3>In the lesson</h3><p>Most videos are under four minutes, so one works as a starter or to explain a single idea. Pause before the answer and ask the class.</p></div>
 <div><h3>For homework</h3><p>Set the page for one video. {quizzes} of them have a homework quiz on Blooket that you can copy for your own class.</p></div>
