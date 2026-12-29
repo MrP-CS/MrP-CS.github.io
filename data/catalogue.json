@@ -3162,7 +3162,13 @@
    "related_short_ids": [
     "f7-cc-pvnuo"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "quiz",
+     "label": "Homework quiz (Blooket)",
+     "url": "https://dashboard.blooket.com/set/6b12f9346482f187babb7a15"
+    }
+   ],
    "published_at": "2026-12-04T11:52:30+00:00",
    "duration_seconds": 166,
    "learning_objectives": [
@@ -3202,7 +3208,13 @@
    "related_short_ids": [
     "KWQbbWs1DW0"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "quiz",
+     "label": "Homework quiz (Blooket)",
+     "url": "https://dashboard.blooket.com/set/6b12fc389ef302c69a932a9d"
+    }
+   ],
    "published_at": "2026-12-04T11:52:32+00:00",
    "duration_seconds": 169,
    "learning_objectives": [
@@ -3240,7 +3252,13 @@
    "related_short_ids": [
     "V3I9UNP_eC8"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "quiz",
+     "label": "Homework quiz (Blooket)",
+     "url": "https://dashboard.blooket.com/set/6b1c35fb0394649d0a38f809"
+    }
+   ],
    "published_at": "2026-12-04T11:52:31+00:00",
    "duration_seconds": 169,
    "learning_objectives": [
@@ -3280,7 +3298,13 @@
    "related_short_ids": [
     "eXjX-u56PaE"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "quiz",
+     "label": "Homework quiz (Blooket)",
+     "url": "https://dashboard.blooket.com/set/6b1c3620bd7465f1b68282b4"
+    }
+   ],
    "published_at": "2026-12-04T11:52:27+00:00",
    "duration_seconds": 169,
    "learning_objectives": [
@@ -3320,7 +3344,13 @@
    "related_short_ids": [
     "4nkvb-6dD5s"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "quiz",
+     "label": "Homework quiz (Blooket)",
+     "url": "https://dashboard.blooket.com/set/6b1c36340ef07caacd0cf299"
+    }
+   ],
    "published_at": "2026-12-04T11:52:27+00:00",
    "duration_seconds": 161,
    "learning_objectives": [
@@ -3360,7 +3390,13 @@
    "related_short_ids": [
     "XRmWRw5YuHY"
    ],
-   "resources": [],
+   "resources": [
+    {
+     "type": "quiz",
+     "label": "Homework quiz (Blooket)",
+     "url": "https://dashboard.blooket.com/set/6b1c36ae3069d95b9bfba0bd"
+    }
+   ],
    "published_at": "2026-12-04T11:52:27+00:00",
    "duration_seconds": 163,
    "learning_objectives": [
