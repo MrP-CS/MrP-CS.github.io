@@ -9,6 +9,7 @@ import json
 import pathlib
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
@@ -166,10 +167,15 @@ if ratio("#4B5568", "#F4F7F5") < 4.5:
 
 if "--live" in sys.argv:
     def head(u):
-        try:
-            urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=30)
-        except Exception as err:
-            bad("live", f"{u} {err}")
+        for wait in (3, 10, 25, None):
+            try:
+                urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=30)
+                return
+            except Exception as err:
+                # A missing file (4xx) is a real fault. Server errors and dropped connections are often brief.
+                if wait is None or 400 <= getattr(err, "code", 0) < 500 and err.code != 429:
+                    return bad("live", f"{u} {err}")
+            time.sleep(wait)
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         list(pool.map(head, sorted(x for x in external if x.startswith(SITE["python_site"]))))
 
