@@ -1,0 +1,60 @@
+# Looks for new videos on the channel's public feeds and adds the ones whose titles say
+# where they belong. The rebuilt site must pass every check before anything is saved,
+# so a bad update never reaches the live site. Pause it from the Actions tab:
+# "Add new videos", then the menu, then "Disable workflow".
+name: Add new videos
+on:
+  schedule:
+    - cron: "17 5 * * *"        # daily: also retitled and removed videos
+    - cron: "17 11,17,23 * * *" # new videos only
+    - cron: "47 4 * * 1"        # Mondays: also changed thumbnails
+  workflow_dispatch:
+    inputs:
+      options:
+        description: "Extra checks: --full, --thumbs, or both"
+        default: "--full"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet pillow==13.0.0
+      - run: python3 -m unittest tests.test_update
+      - name: Read the feeds
+        env:
+          CRON: ${{ github.event.schedule }}
+          ASKED: ${{ inputs.options }}
+        run: |
+          case "$CRON" in
+            "17 5 * * *") options=(--full) ;;
+            "47 4 * * 1") options=(--full --thumbs) ;;
+            "") options=(); [[ "$ASKED" == *--full* ]] && options+=(--full); [[ "$ASKED" == *--thumbs* ]] && options+=(--thumbs) ;;
+            *) options=() ;;
+          esac
+          python3 tools/update_from_youtube.py "${options[@]}" | tee result.txt
+          { echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # A weekly note of the last full check. It also keeps GitHub from switching
+          # the timer off, which it does after 60 days without a change.
+          if [[ "$CRON" == "47 4 * * 1" ]]; then date -u +%F > data/last-weekly-check.txt; fi
+      - run: python3 build.py
+      - run: python3 tests/check.py --live
+      - name: Save and publish, only if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data static/thumbs
+          if git diff --cached --quiet; then echo "Nothing to publish"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          { echo "Update videos from YouTube"; echo; cat result.txt; } | git commit -q -F -
+          git push
+          gh workflow run publish.yml --ref main

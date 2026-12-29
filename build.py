@@ -40,7 +40,9 @@ NAV = [("ks3/", "KS3"), ("gcse/", "GCSE"), ("python/", "Python"), ("exam-techniq
        ("revision/", "Revision"), ("teachers/", "Teachers"), ("videos/", "Find a video")]
 OCR_PAGE = "https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/"
 
-VIDEOS = [v for v in CAT["videos"] if v["format"] == "video"]
+# Oldest first, so that a newer trailer, guide or introduction replaces an older one below.
+VIDEOS = sorted((v for v in CAT["videos"] if v["format"] == "video" and not v.get("hidden")),
+                key=lambda v: v["published_at"])
 SHORTS = {v["id"]: v for v in CAT["videos"] if v["format"] == "short"}
 PLAYLISTS = CAT["playlists"]
 LESSONS = {c: sorted((v for v in VIDEOS if v["course"] == c and v["kind"] == "lesson"),
@@ -48,7 +50,7 @@ LESSONS = {c: sorted((v for v in VIDEOS if v["course"] == c and v["kind"] == "le
 GUIDES = {v["course"]: v for v in VIDEOS if v["kind"] == "course_guide"}
 INTROS = {(v["course"], v["topic"]): v for v in VIDEOS if v["kind"] == "topic_intro"}
 REVISION = [v for v in VIDEOS if v["kind"] == "revision"]
-TRAILER = next((v for v in VIDEOS if v["kind"] == "channel_trailer"), None)
+TRAILER = next((v for v in reversed(VIDEOS) if v["kind"] == "channel_trailer"), None)
 
 e = html.escape
 pages = {}  # path -> html
@@ -70,7 +72,8 @@ def topic_path(course, topic):
 
 
 def topic_lessons(course, topic):
-    return [v for v in LESSONS[course] if v["topic"] == topic]
+    vids = [v for v in LESSONS[course] if v["topic"] == topic]
+    return sorted(vids, key=lambda v: v["spec_refs"][0]) if course in PAPERS else vids
 
 
 def ordered(course):
@@ -97,6 +100,9 @@ def path_of(v):
 
 
 def mins(sec):
+    """A video found through the feed has no length until the full catalogue is next refreshed."""
+    if not sec:
+        return ""
     return f"{sec // 60} min {sec % 60:02d} s" if sec >= 60 else f"{sec} seconds"
 
 
@@ -140,7 +146,7 @@ def seconds(stamp):
 def video_ld(v, desc):
     return {"@context": "https://schema.org", "@type": "VideoObject", "name": v["short_title"], "description": desc,
             "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["published_at"],
-            "duration": f"PT{v['duration_seconds'] // 60}M{v['duration_seconds'] % 60}S",
+            **({"duration": f"PT{v['duration_seconds'] // 60}M{v['duration_seconds'] % 60}S"} if v["duration_seconds"] else {}),
             "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
             "inLanguage": "en-GB", "isAccessibleForFree": True,
             "creator": {"@type": "Organization", "name": "Mr P Computer Science", "url": CHANNEL}}
@@ -242,11 +248,12 @@ def rows(page, videos, level="h3"):
         extras = []
         if (q := quiz(v)):
             extras.append(f'<li><a href="{e(q)}">Homework quiz<span class="vh"> for {e(v["short_title"])}</span></a></li>')
-        extras.append(f'<li><span class="meta">{mins(v["duration_seconds"])}</span></li>')
+        if v["duration_seconds"]:
+            extras.append(f'<li><span class="meta">{mins(v["duration_seconds"])}</span></li>')
         summary = f'<p class="meta">{e(v["summary"])}</p>' if v["summary"] else ""
         out.append(f'<li class="row"><a href="{page.u(path_of(v))}" tabindex="-1" aria-hidden="true">{page.thumb(v)}</a>'
                    f'<div><{level}><a href="{page.u(path_of(v))}">{e(v["short_title"])}</a></{level}>{summary}'
-                   f'<ul class="links">{"".join(extras)}</ul></div></li>')
+                   + (f'<ul class="links">{"".join(extras)}</ul>' if extras else "") + "</div></li>")
     return f'<ol class="rows">{"".join(out)}</ol>'
 
 
@@ -261,7 +268,7 @@ def course_label(v):
 def grid(page, videos):
     return '<ul class="grid">' + "".join(
         f'<li class="{v["course"]}"><a href="{page.u(path_of(v))}">{page.thumb(v)}<span>{e(v["short_title"])}</span></a>'
-        f'<p class="meta"><span class="course-name">{course_label(v)}</span>, {mins(v["duration_seconds"])}</p></li>'
+        f'<p class="meta"><span class="course-name">{course_label(v)}</span>{", " + mins(v["duration_seconds"]) if v["duration_seconds"] else ""}</p></li>'
         for v in videos) + "</ul>"
 
 
@@ -458,7 +465,7 @@ def watch_pages():
             else:
                 crumbs += [(path, name.split(":")[0])]
                 where = f"GCSE Python episode {v['lesson_number']}" if c == "gcse-python" else "OCR J277 exam technique"
-            desc = clip(f"{v['summary']} {where}. Free video, {mins(v['duration_seconds'])}.") if v["summary"] else f"{v['short_title']}. {where}."
+            desc = clip(f"{v['summary']} {where}. Free video{', ' + mins(v['duration_seconds']) if v['duration_seconds'] else ''}.") if v["summary"] else f"{v['short_title']}. {where}."
             p = Page(path_of(v), f"{v['short_title']} | {where}", desc, course=c, crumbs=crumbs, image=v,
                      ld=[video_ld(v, desc)])
             left = p.player(v)

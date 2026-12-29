@@ -45,6 +45,10 @@ def thumbnail(vid, refresh):
     im.resize((640, 360), Image.LANCZOS).save(out, "WEBP", quality=72, method=6)
 
 
+def save(cat):
+    (ROOT / "data" / "catalogue.json").write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", "utf-8")
+
+
 def main(src, refresh=False):
     cat = json.loads(pathlib.Path(src).read_text("utf-8"))
     videos = []
@@ -60,7 +64,15 @@ def main(src, refresh=False):
     data = {"generated_at": cat["generated_at"],
             "playlists": [{k: p[k] for k in PLAYLIST} for p in cat["playlists"]],
             "videos": videos}
-    (ROOT / "data" / "catalogue.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    # Keep anything the automatic update found that this copy of the catalogue doesn't have yet.
+    ids = {v["id"] for v in videos}
+    now = json.loads((ROOT / "data" / "catalogue.json").read_text("utf-8"))["videos"]
+    videos += [v for v in now if v["id"] not in ids and (v.get("found_in") == "feed" or v.get("hidden"))]
+    hidden = {v["id"] for v in now if v.get("hidden")}
+    for v in videos:
+        if v["id"] in hidden:
+            v["hidden"] = True
+    save(data)
     full = [v["id"] for v in videos if v["format"] == "video"]
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda vid: thumbnail(vid, refresh), full))

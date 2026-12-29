@@ -127,7 +127,10 @@ for u in external:
 # Every published full video is reachable, and nothing private has slipped in.
 everything = "\n".join((DIST / n).read_text("utf-8") for n in docs)
 for v in CAT["videos"]:
-    if v["format"] == "video" and f'data-id="{v["id"]}"' not in everything:
+    shown = f'data-id="{v["id"]}"' in everything
+    if v.get("hidden") and shown:
+        bad("catalogue", f"a page still shows {v['id']} {v['title']}, which is no longer public")
+    if v["kind"] in ("lesson", "revision") and not v.get("hidden") and not shown:
         bad("catalogue", f"no page shows {v['id']} {v['title']}")
 for n, d in docs.items():
     depth = n.count("/")
