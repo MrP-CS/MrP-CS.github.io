@@ -89,6 +89,8 @@ input,select{font:400 1.05rem/1.3 var(--sans);color:var(--ink);background:#fff;b
 .grid a span{display:block;margin-top:.6rem;line-height:1.35}
 .meta{color:var(--muted);font-size:1rem;margin:0}
 .course-name{color:var(--t);font-weight:600}
+.guide{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:2rem;margin-top:1.4rem;align-items:center}
+.guide img{width:100%;height:auto;display:block;border-radius:.4rem;box-shadow:0 2px 14px rgba(11,17,36,.3)}
 /* ---- unit and topic lists */
 .units{list-style:none;margin:1.2rem 0 0;padding:0}
 .units>li{border-bottom:1px solid var(--rule);padding:1.1rem 0;display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:.25rem 2rem}
@@ -143,6 +145,7 @@ td.n{white-space:nowrap}
 .foot p{max-width:60rem}
 @media (max-width:60rem){.hero,.watch{grid-template-columns:minmax(0,1fr)}.grid,.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.finder{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:40rem){body{font-size:1.0625rem}.top{border-left-width:.4rem}.rainbow{border:0;padding-left:.4rem}.rainbow::before{width:.4rem}
+  .guide{grid-template-columns:8rem minmax(0,1fr);gap:1.2rem;align-items:start}
   .cols,.cols.two,.units>li,.filters,.results li{grid-template-columns:minmax(0,1fr)}
   .grid{gap:1.25rem 1rem}.row{grid-template-columns:8rem minmax(0,1fr);gap:1rem}.row h3{font-size:1.1rem}
   main{padding-left:.4rem}.foot{padding-left:.4rem}.group>div{padding:.8rem .6rem}.group ul{gap:.45rem}.tile{padding:.7rem .5rem;font-size:1rem}.tile small{font-size:.8rem}

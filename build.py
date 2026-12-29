@@ -324,7 +324,7 @@ def home():
 <section class="wrap sec"><h2>What are you here for?</h2><div class="cols">
 <div><h3>Revising for an exam</h3><p>Pick the topic you find hardest, then learn how the marks are won.</p><ul class="links"><li><a href="{p.u('revision/')}">Plan your revision</a></li><li><a href="{p.u('exam-technique/')}">Exam technique</a></li></ul></div>
 <div><h3>Learning to program</h3><p>Build a real program in every episode, with starter code and a challenge sheet for each one.</p><ul class="links"><li><a href="{p.u('python/')}">Python with Mr P</a></li></ul></div>
-<div><h3>Teaching a lesson</h3><p>Find the video for a lesson or a specification point, with a homework quiz for many of them.</p><ul class="links"><li><a href="{p.u('teachers/')}">For teachers</a></li><li><a href="{p.u('teachers/video-map/')}">Curriculum video map</a></li></ul></div>
+<div><h3>Teaching a lesson</h3><p>Find the video for a lesson or a specification point, with a homework quiz for many of them.</p><ul class="links"><li><a href="{p.u('teachers/')}">Teacher Resource Guide</a></li><li><a href="{p.u('teachers/video-map/')}">Curriculum video map</a></li></ul></div>
 </div></section>
 <section class="wrap sec end"><h2>Recently published</h2>{grid(p, recent[:6])}</section>"""
     p.write(head, main)
@@ -574,9 +574,14 @@ def revision_page():
 def teacher_pages():
     quizzes = sum(1 for v in VIDEOS if quiz(v))
     p = Page("teachers/", "Computer science videos for teachers | Mr P Computer Science",
-             "How to use Mr P Computer Science videos for lessons, homework and cover. Includes a curriculum video map for KS3 and OCR J277. Free, no sign-up.",
+             "How to use Mr P Computer Science videos for lessons, homework and cover. Includes a free Teacher Resource Guide and a video map for KS3 and OCR J277. Free, no sign-up.",
              crumbs=[("", "Home")])
-    main = f"""<section class="wrap sec"><h2>Find the right video quickly</h2><div class="cols">
+    guide = "teachers/mr-p-computer-science-teacher-resource-guide.pdf"
+    size = (ROOT / "static" / guide).stat().st_size / 1e6
+    main = f"""<section class="wrap sec"><h2>Teacher Resource Guide</h2><div class="guide"><a href="{p.u(guide)}" tabindex="-1" aria-hidden="true"><img src="{p.u('teachers/guide-cover.webp')}" width="661" height="935" alt=""></a>
+<div><p>Every KS3 unit and J277 topic with its videos, key words and links, plus ideas for using them in class, homework messages ready to paste, and QR codes for each course.</p><p>It also suggests how the KS3 units match the national curriculum. Check those links against your own scheme.</p>
+<p><a class="btn" href="{p.u(guide)}">Open the guide</a></p><p class="meta">PDF, 18 pages, {size:.1f} MB. December 2026.</p></div></div></section>
+<section class="wrap sec"><h2>Find the right video quickly</h2><div class="cols">
 <div><h3><a href="{p.u('teachers/video-map/')}">Curriculum video map</a></h3><p>Every lesson video by unit or J277 specification point, on one page you can print or download as a spreadsheet.</p></div>
 <div><h3><a href="{p.u('videos/')}">Find a video</a></h3><p>Search by topic, key word or specification reference, such as 1.2.4.</p></div>
 <div><h3><a href="{PY}">Python course files</a></h3><p>Teacher guides, starter code, challenge sheets and explained solutions for all {SITE['python_episodes_planned']} episodes.</p></div></div></section>
