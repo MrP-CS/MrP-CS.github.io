@@ -18092,7 +18092,8 @@
    "resources": [],
    "published_at": "2026-12-28T07:46:31+00:00",
    "duration_seconds": 74,
-   "learning_objectives": []
+   "learning_objectives": [],
+   "hidden": true
   },
   {
    "id": "DjZ3GW2hh9E",
@@ -19965,6 +19966,30 @@
    "format": "short",
    "kind": "short",
    "course": "gcse-paper-2"
+  },
+  {
+   "id": "yyPxSHhkdrU",
+   "title": "Welcome to Mr P Computer Science | KS3 Computing, GCSE, Python and Revision",
+   "short_title": "Welcome to Mr P Computer Science",
+   "format": "video",
+   "kind": "channel_trailer",
+   "course": "channel",
+   "year_group": null,
+   "papers": [],
+   "spec_refs": [],
+   "topic": null,
+   "lesson_number": null,
+   "sequence": 2,
+   "summary": "Computer science explained in short videos, by a practising computer science teacher. Find your course by its colour: Year 7, Year 8 and Year 9 for KS3 Computing; Paper 1, Paper 2 and Python programming for OCR GCSE Computer Science (J277).",
+   "key_words": [],
+   "chapters": [],
+   "playlist_ids": [],
+   "related_short_ids": [],
+   "resources": [],
+   "published_at": "2026-12-29T12:58:49+00:00",
+   "duration_seconds": null,
+   "found_in": "feed",
+   "learning_objectives": []
   }
  ]
 }
