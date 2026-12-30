@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack dist/ into a few files that work as one private, clickable preview page.
 
-    python3 tools/make_preview.py OUTPUT_FOLDER
+    python3 tools/make_preview.py OUTPUT_FOLDER [START_PAGE]     e.g. gcse/
 
 Everything is the real build, except that the YouTube player can't run inside the preview.
 """
@@ -23,7 +23,7 @@ CSS = (".pv{background:#FFC83B;color:#111A2E;padding:.5rem 1rem;font:400 1rem/1.
 JS = r"""{
 const root = document.getElementById('site'), back = document.getElementById('pv-back');
 const BASE = 'https://preview.invalid/', trail = [];
-let pages, thumbs, here = '';
+let pages, thumbs, here = START;
 const files = Promise.all(['pages.json', 'thumbs.json'].map(f => fetch(f).then(r => r.json())))
   .then(([p, t]) => { pages = p; thumbs = t; pictures(); });
 const urls = {};
@@ -85,7 +85,7 @@ def body(path):
     return {"title": re.search("<title>(.*?)</title>", text)[1], "cls": m[1], "html": page}
 
 
-def main(out):
+def main(out, start=""):
     out = pathlib.Path(out)
     (out / "fonts").mkdir(parents=True, exist_ok=True)
     paths = [str(p.parent.relative_to(DIST)) for p in DIST.rglob("index.html")]
@@ -95,7 +95,7 @@ def main(out):
         {p.stem: base64.b64encode(p.read_bytes()).decode() for p in sorted((DIST / "thumbs").glob("*.webp"))}))
     for f in ("style.css", "site.js", "logo.png", *(f"fonts/{p.name}" for p in (DIST / "fonts").iterdir())):
         shutil.copy(DIST / f, out / f)
-    h = pages[""]
+    h = pages[start]
     (out / "index.html").write_text(f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -110,7 +110,7 @@ def main(out):
 {BANNER}
 <div id="site">{h['html']}</div>
 <script>
-{JS}
+{JS.replace("START", json.dumps(start))}
 </script>
 </body>
 </html>
@@ -119,6 +119,6 @@ def main(out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(*sys.argv[1:])

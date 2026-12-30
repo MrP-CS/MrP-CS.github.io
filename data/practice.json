@@ -1,0 +1,958 @@
+{
+ "1.1": {
+  "facts": [
+   "The CPU fetches an instruction from memory, decodes it, then executes it. It repeats this fetch-execute cycle billions of times a second.",
+   "The control unit decodes instructions and sends control signals. The ALU does the calculations and logical comparisons. Cache is small, fast memory for instructions and data that are used often.",
+   "The program counter and the MAR hold addresses. The MDR holds the data or instruction that has just been fetched, or is about to be written to memory. The accumulator holds the results of calculations.",
+   "A higher clock speed, a larger cache or more cores can each improve performance, for different reasons.",
+   "An embedded system is a computer built into a larger device to do one dedicated job."
+  ],
+  "questions": [
+   {
+    "q": "State the purpose of the CPU.",
+    "marks": 1,
+    "answer": [
+     "To fetch, decode and execute instructions."
+    ],
+    "video": "rmZkr0S8Pi8"
+   },
+   {
+    "q": "The program counter holds 24 at the start of a fetch-execute cycle. Each instruction takes up one memory location and there is no jump. State what the MAR will hold during the fetch, and what the program counter will hold once it has been updated.",
+    "marks": 2,
+    "answer": [
+     "The MAR holds 24, the address of the instruction being fetched.",
+     "The program counter then holds 25, the address of the next instruction."
+    ],
+    "video": "j4FVlfiIAb0"
+   },
+   {
+    "q": "Describe two jobs that the arithmetic logic unit (ALU) does.",
+    "marks": 2,
+    "answer": [
+     "It carries out arithmetic, such as addition and subtraction.",
+     "It carries out logical operations, such as comparing two values."
+    ],
+    "video": "KPBT-lmo6xA"
+   },
+   {
+    "q": "Explain why a larger cache can improve the performance of a CPU.",
+    "marks": 2,
+    "answer": [
+     "Cache is faster to access than RAM. A larger cache can hold more of the instructions and data that are used often, so the CPU has to wait for RAM less often."
+    ],
+    "video": "pyGtOlPUmIg"
+   },
+   {
+    "q": "A program runs on a computer with two cores. It is moved to a computer with four cores and the same clock speed, but it does not run twice as fast. Explain why.",
+    "marks": 2,
+    "answer": [
+     "The program may not be written to share its work between four cores. Some instructions also have to wait for the result of an earlier one, so some cores have nothing to do."
+    ],
+    "video": "pyGtOlPUmIg"
+   },
+   {
+    "q": "A bike lock contains a small computer that opens the lock when the owner’s phone is close. Explain why this computer is an embedded system.",
+    "marks": 2,
+    "answer": [
+     "It is built into a larger device, the lock.",
+     "It has one dedicated function, controlling the lock. It is not a general-purpose computer."
+    ],
+    "video": "dR8JAMUXWQI"
+   }
+  ]
+ },
+ "1.2": {
+  "facts": [
+   "RAM is volatile and holds the operating system, programs and data in use. ROM is non-volatile and holds the instructions that start the computer.",
+   "Virtual memory uses part of secondary storage when RAM is full. It keeps programs open, but it is slower than RAM.",
+   "Secondary storage is non-volatile. Choose between optical, magnetic and solid state by capacity, speed, portability, durability, reliability and cost.",
+   "Everything is stored in binary. 8 bits make a byte, and each larger unit after that is 1,000 times the last: KB, MB, GB, TB, PB.",
+   "One hexadecimal digit stands for four bits. A left shift multiplies by 2 for each place, and a right shift divides by 2.",
+   "Lossy compression removes some data for good. Lossless compression lets the original be rebuilt exactly."
+  ],
+  "questions": [
+   {
+    "q": "A laptop’s battery runs out while someone is writing a story they haven’t saved. Explain why the work is lost.",
+    "marks": 2,
+    "answer": [
+     "The unsaved work was only in RAM. RAM is volatile, so it loses its contents when the power goes off."
+    ],
+    "video": "wmS4_EY_TuA"
+   },
+   {
+    "q": "A drone records video while it flies. Explain two reasons why solid state storage suits the drone.",
+    "marks": 4,
+    "answer": [
+     "It has no moving parts, so vibration or a rough landing is less likely to damage it.",
+     "It is small and light, so the drone has less weight to lift."
+    ],
+    "note": "Low power use is another good reason, because the battery then lasts longer in the air.",
+    "video": "LTk4Z3-ad34"
+   },
+   {
+    "q": "Convert 3.2 GB to megabytes.",
+    "marks": 1,
+    "answer": [
+     "3.2 × 1,000 = 3,200 MB."
+    ],
+    "video": "70i28TQZP-w"
+   },
+   {
+    "q": "Convert the binary number 1101 0110 to denary, then to hexadecimal.",
+    "marks": 2,
+    "answer": [
+     "Denary: 128 + 64 + 16 + 4 + 2 = 214.",
+     "Hexadecimal: 1101 is 13, which is D, and 0110 is 6. The answer is D6."
+    ],
+    "video": "LeeSLzz85Qk"
+   },
+   {
+    "q": "Add the binary numbers 0110 1101 and 0101 0110. Give your answer in 8 bits.",
+    "marks": 2,
+    "answer": [
+     "1100 0011"
+    ],
+    "note": "Show the carries. You can check in denary: 109 + 86 = 195.",
+    "video": "KlKi1AembkU"
+   },
+   {
+    "q": "Explain what happens when a computer adds 1001 0000 and 1000 0001 and stores the result in 8 bits.",
+    "marks": 2,
+    "answer": [
+     "The answer is 1 0001 0001, which needs 9 bits. It doesn’t fit in 8 bits, so there is an overflow error."
+    ],
+    "video": "KlKi1AembkU"
+   },
+   {
+    "q": "Carry out a left shift of three places on 0000 1101. State the effect on the number.",
+    "marks": 2,
+    "answer": [
+     "The result is 0110 1000.",
+     "The number has been multiplied by 8: 13 becomes 104."
+    ],
+    "video": "7Mh3vh4rykg"
+   },
+   {
+    "q": "An image is 400 pixels wide and 250 pixels high. It uses 16 colours. Calculate its file size in kilobytes. Show your working.",
+    "marks": 4,
+    "answer": [
+     "16 colours need 4 bits for each pixel, because 2 × 2 × 2 × 2 = 16.",
+     "400 × 250 = 100,000 pixels, and 100,000 × 4 = 400,000 bits.",
+     "400,000 ÷ 8 = 50,000 bytes.",
+     "50,000 ÷ 1,000 = 50 KB."
+    ],
+    "video": "bp75jVfXm9s"
+   },
+   {
+    "q": "A podcaster records at a higher sample rate than before. Explain one effect on the sound and one effect on the file.",
+    "marks": 2,
+    "answer": [
+     "Samples are taken more often, so the recording is closer to the original sound.",
+     "More samples are stored, so the file is larger."
+    ],
+    "video": "NSp7Aoy3jMw"
+   },
+   {
+    "q": "A band keeps its finished songs in a lossless format, but uses lossy files on its website. Explain why each choice makes sense.",
+    "marks": 4,
+    "answer": [
+     "Lossless keeps all of the data, so the band can always go back to the exact original.",
+     "Lossy files are much smaller, so they download or stream faster. Most listeners won’t notice the lost detail."
+    ],
+    "video": "6mBefQu5c20"
+   }
+  ]
+ },
+ "1.3": {
+  "facts": [
+   "A LAN covers a small geographical area. A WAN covers a large one and connects LANs together. The internet is the largest WAN.",
+   "Performance depends on bandwidth, the number of devices sharing it, the transmission media and interference.",
+   "In a client-server network, a central server provides services to clients. In a peer-to-peer network, every computer is equal and stores its own files.",
+   "In a star topology, every device connects to a central switch. In a mesh, devices have more than one route to each other.",
+   "DNS turns a domain name into an IP address. A MAC address identifies the network hardware, and an IP address identifies a device on a network.",
+   "A protocol is a set of rules for communication. Protocols are organised in layers, and each layer has its own job."
+  ],
+  "questions": [
+   {
+    "q": "A company has 12 garden centres around the UK, connected so that they can share stock records. State which type of network this is, and give a reason.",
+    "marks": 2,
+    "answer": [
+     "A wide area network (WAN), because it covers a large geographical area."
+    ],
+    "video": "cRKU7oL23gQ"
+   },
+   {
+    "q": "A hotel’s network has a star topology. Compare what happens when one room’s cable fails with what happens when the switch fails.",
+    "marks": 2,
+    "answer": [
+     "If one cable fails, only that room loses its connection.",
+     "If the switch fails, every device connected to it loses its connection."
+    ],
+    "video": "rsMh619uAFI"
+   },
+   {
+    "q": "Describe how a web browser uses DNS when someone enters the address of a website.",
+    "marks": 4,
+    "answer": [
+     "The browser sends the domain name to a DNS server.",
+     "The DNS server looks up the matching IP address. If it doesn’t have it, it asks another DNS server.",
+     "The IP address is sent back to the browser.",
+     "The browser uses the IP address to request the page from the web server."
+    ],
+    "video": "9ET79F8u3KU"
+   },
+   {
+    "q": "A vet’s practice is choosing between a client-server and a peer-to-peer network. Explain one benefit and one drawback of client-server for the practice.",
+    "marks": 4,
+    "answer": [
+     "Benefit: animal records are stored on one server, so they can be backed up and secured in one place.",
+     "Drawback: if the server fails, nobody can reach the records. A server also costs money to buy and look after."
+    ],
+    "video": "KIqs5HAK44I"
+   },
+   {
+    "q": "Staff at a music festival use handheld scanners to check tickets at the gates. Explain why a wireless connection suits the scanners.",
+    "marks": 2,
+    "answer": [
+     "Staff need to move around the queue as they scan. A cable would limit how far they could go, and people could trip over it."
+    ],
+    "video": "lXhuXZMwE-A"
+   },
+   {
+    "q": "State the protocol used to: (a) send an email from a mail app to a mail server, (b) transfer a file to a web server, (c) load a web page over an encrypted connection, (d) read emails that stay on the server, so several devices show the same inbox.",
+    "marks": 4,
+    "answer": [
+     "(a) SMTP",
+     "(b) FTP",
+     "(c) HTTPS",
+     "(d) IMAP"
+    ],
+    "video": "CYm8ni-7SC8"
+   },
+   {
+    "q": "Give two differences between an IP address and a MAC address.",
+    "marks": 2,
+    "answer": [
+     "An IP address can change, for example when a device joins another network. A MAC address is assigned to the hardware by its manufacturer.",
+     "An IP address is used to send data between networks. A MAC address is used to deliver data within a local network."
+    ],
+    "video": "28WNEq3Zxn4"
+   },
+   {
+    "q": "Explain one benefit of organising network protocols in layers.",
+    "marks": 2,
+    "answer": [
+     "Each layer is self-contained, so one layer can be changed or updated without changing the others."
+    ],
+    "video": "ph9tAuza7qU"
+   }
+  ]
+ },
+ "1.4": {
+  "facts": [
+   "Malware is software written to cause harm. Viruses, worms, Trojans, ransomware and spyware are all types of malware.",
+   "Social engineering tricks people, not computers. Phishing uses fake messages to get personal details.",
+   "Networks are also attacked by brute force, denial of service, data interception and theft, and SQL injection.",
+   "Match the defence to the attack. A firewall blocks unwanted traffic, encryption makes intercepted data meaningless, and strong passwords slow down brute force.",
+   "Penetration testing means trying to break into a system, with permission, to find its weaknesses before an attacker does."
+  ],
+  "questions": [
+   {
+    "q": "Name the type of attack in each case: (a) a message says a parcel is being held, and links to a fake payment page, (b) thousands of computers send requests to a website until it stops responding, (c) software tries every possible password, (d) files are encrypted and money is demanded to unlock them.",
+    "marks": 4,
+    "answer": [
+     "(a) Phishing, a form of social engineering",
+     "(b) A distributed denial of service (DDoS) attack",
+     "(c) A brute-force attack",
+     "(d) Ransomware, a type of malware"
+    ]
+   },
+   {
+    "q": "A tablet is locked with a 4-digit PIN. State how many different PINs are possible, and explain how a limit on wrong attempts protects the tablet.",
+    "marks": 3,
+    "answer": [
+     "There are 10,000 possible PINs, from 0000 to 9999.",
+     "A program could try all of them quickly.",
+     "If the tablet locks after a few wrong attempts, a brute-force attack is stopped long before it finds the PIN."
+    ],
+    "video": "w-SZU9xcEL0"
+   },
+   {
+    "q": "Give one difference between a virus and a worm.",
+    "marks": 2,
+    "answer": [
+     "A virus attaches itself to a file or program, and spreads when that file is shared and opened. A worm copies itself across a network without needing a file or a person."
+    ],
+    "video": "sC7imUbeYWU"
+   },
+   {
+    "q": "A theatre’s website has a search box that is connected to its database. Explain how input validation helps to protect the database from SQL injection.",
+    "marks": 2,
+    "answer": [
+     "An attacker could type SQL code into the box to read or change the data. Validation rejects input that isn’t in the expected form, so the code is not run."
+    ],
+    "video": "67Bf6kfM0jU"
+   },
+   {
+    "q": "Explain why a bank would pay a company to carry out penetration testing.",
+    "marks": 2,
+    "answer": [
+     "The testers look for weaknesses in the bank’s systems in the way an attacker would. The bank can then fix them before a real attacker uses them."
+    ],
+    "video": "pbpSVzWhrDY"
+   },
+   {
+    "q": "A gym’s receptionists, trainers and managers all use the same computer system. Explain why they should have different user access levels.",
+    "marks": 2,
+    "answer": [
+     "Each person can then only see or change what they need for their job. For example, a receptionist could book classes but not see what staff are paid. This also limits the damage if one account is misused."
+    ],
+    "video": "8zNhQY10_9I"
+   },
+   {
+    "q": "Describe what a firewall does.",
+    "marks": 2,
+    "answer": [
+     "It monitors the traffic coming into and going out of a network, and blocks anything that doesn’t meet its rules."
+    ],
+    "video": "zlR33thXpWI"
+   }
+  ]
+ },
+ "1.5": {
+  "facts": [
+   "The operating system provides a user interface and manages memory, multitasking, peripherals, users and files.",
+   "A device driver lets the operating system communicate with a piece of hardware.",
+   "User management controls who can log in and what they can access. File management covers naming, moving, copying, deleting and organising files.",
+   "Utility software keeps a computer working well. Know encryption, defragmentation and data compression."
+  ],
+  "questions": [
+   {
+    "q": "Give one reason why a new computer user might prefer a graphical user interface, and one reason why a network engineer might prefer a command line interface.",
+    "marks": 2,
+    "answer": [
+     "New user: icons and menus can be recognised, so there are no commands to learn.",
+     "Engineer: typing a command can be quicker than going through menus, and commands can be saved and repeated."
+    ],
+    "note": "A command line interface also uses less memory and processing power.",
+    "video": "fkfVOmB2g_U"
+   },
+   {
+    "q": "A computer with one core plays music while a web page loads. Explain how the operating system makes both seem to happen at the same time.",
+    "marks": 2,
+    "answer": [
+     "It gives each program a very short turn on the CPU. It switches between them so quickly that they both seem to run at once."
+    ],
+    "video": "VEzIGohmWS8"
+   },
+   {
+    "q": "Describe what the operating system does with memory when a program is opened, and when it is closed.",
+    "marks": 2,
+    "answer": [
+     "Opened: it loads the program and allocates an area of RAM to it.",
+     "Closed: it frees that area so other programs can use it."
+    ],
+    "video": "VEzIGohmWS8"
+   },
+   {
+    "q": "Someone connects an old scanner to a new computer, but the computer can’t use it. Explain why a device driver may solve the problem.",
+    "marks": 2,
+    "answer": [
+     "The operating system can’t communicate with the scanner until it has the right driver. The driver translates between the operating system and the hardware."
+    ],
+    "video": "e7z3OQ_B7uE"
+   },
+   {
+    "q": "Defragmentation can speed up a magnetic hard disk drive, but is not recommended for a solid state drive. Explain why.",
+    "marks": 4,
+    "answer": [
+     "On a hard disk, parts of a file can be scattered across the disk.",
+     "Defragmentation puts the parts together, so the read/write head moves less and files open faster.",
+     "A solid state drive has no moving parts, so there is no real gain in speed.",
+     "The extra writing also wears the drive out sooner."
+    ],
+    "video": "T8oujLpywyQ"
+   },
+   {
+    "q": "A charity worker’s laptop is stolen. Explain how encryption software protects the files on it.",
+    "marks": 2,
+    "answer": [
+     "The files are scrambled, so they can’t be understood without the key. The thief can still take or copy the files, but can’t read them."
+    ],
+    "video": "T8oujLpywyQ"
+   }
+  ]
+ },
+ "1.6": {
+  "facts": [
+   "Discuss questions want both sides. Think about who is affected and how: users, workers, companies and the environment.",
+   "Environmental issues include the energy used by devices and data centres, the raw materials in new devices, and electronic waste.",
+   "The digital divide is the gap between people who can use technology and people who can’t.",
+   "Know three laws: the Data Protection Act 2018 (personal data), the Computer Misuse Act 1990 (unauthorised access), and the Copyright, Designs and Patents Act 1988 (creative work).",
+   "Open source software comes with its source code, which anyone can view and change. The source code of proprietary software is kept private."
+  ],
+  "questions": [
+   {
+    "q": "State which law may have been broken in each case: (a) a shop passes on its customers’ details without telling them, (b) an employee logs in to a colleague’s account without permission, (c) someone uploads a film for others to download.",
+    "marks": 3,
+    "answer": [
+     "(a) Data Protection Act 2018",
+     "(b) Computer Misuse Act 1990",
+     "(c) Copyright, Designs and Patents Act 1988"
+    ],
+    "video": "e6zXPhojQ84"
+   },
+   {
+    "q": "Explain two ways that keeping a phone for five years, instead of two, is better for the environment.",
+    "marks": 4,
+    "answer": [
+     "Fewer new phones have to be made, so fewer raw materials are mined and less energy is used.",
+     "Fewer phones are thrown away, so there is less electronic waste. Some of that waste contains harmful materials."
+    ],
+    "video": "OeAnGt3O-no"
+   },
+   {
+    "q": "A doctor’s surgery will only take bookings through an app. Explain one cultural issue this could cause.",
+    "marks": 2,
+    "answer": [
+     "Some patients don’t have a smartphone, can’t get a good connection or aren’t confident with technology. They would find it harder to see a doctor. This is an example of the digital divide."
+    ],
+    "video": "bjMiudx1b58"
+   },
+   {
+    "q": "State two things the Data Protection Act 2018 requires a gym to do with its members’ personal data.",
+    "marks": 2,
+    "answer": [
+     "Keep it secure.",
+     "Keep it for no longer than it is needed."
+    ],
+    "note": "You could also say: keep it accurate, use it only for the stated purpose, collect only what is needed, or use it fairly and lawfully.",
+    "video": "oOY0Cuw1Dtg"
+   },
+   {
+    "q": "A small charity needs software for writing letters and keeping accounts. Explain one advantage of open source software and one advantage of proprietary software for the charity.",
+    "marks": 4,
+    "answer": [
+     "Open source: it is often free, so the charity can spend more of its money on its work.",
+     "Proprietary: the company that sells it usually provides support and updates, which helps if nobody at the charity is a computer expert."
+    ],
+    "video": "gEeZMI_QnLo"
+   },
+   {
+    "q": "A supermarket plans to use facial recognition cameras at its doors to spot people who have stolen from it before. Discuss the impact of this. You should consider privacy issues, legal issues and ethical issues.",
+    "marks": 8,
+    "answer": [
+     "Privacy: every customer’s face is scanned, including the many who have done nothing wrong. However, the shop could delete scans that don’t match straight away.",
+     "Legal: a face scan used to identify someone is sensitive personal data, so the Data Protection Act 2018 applies. The shop needs a lawful reason, and must keep the data secure. However, records of thefts could help the police.",
+     "Ethical: staff may feel safer and thefts may fall. However, the system can make mistakes, and some groups of people may be wrongly matched more often than others.",
+     "A strong answer develops each point, covers all three issues, gives both sides and keeps to the supermarket."
+    ],
+    "note": "This is a plan, not a full answer. Write yours in paragraphs.",
+    "video": "875z8jZEoK4"
+   }
+  ]
+ },
+ "2.1": {
+  "facts": [
+   "Abstraction removes unnecessary detail. Decomposition breaks a problem into smaller parts. Algorithmic thinking works out the steps in order.",
+   "An algorithm can be shown as a structure diagram, a flowchart, pseudocode or a program.",
+   "A trace table shows how each variable changes, one line at a time. It is a good way to find logic errors.",
+   "A linear search checks each item in turn and works on any list. A binary search halves the list each time, but the list must be in order.",
+   "A bubble sort swaps neighbours that are in the wrong order. An insertion sort places each item into the sorted part. A merge sort splits the list up, then merges it back in order."
+  ],
+  "questions": [
+   {
+    "q": "An app shows people the bus routes in a city. Give one detail that abstraction would keep, and one it would remove.",
+    "marks": 2,
+    "answer": [
+     "Keep: the order of the stops on each route.",
+     "Remove: the trees and buildings along the road."
+    ],
+    "note": "Any detail works if a passenger needs it (keep) or doesn’t need it (remove).",
+    "video": "oBUESME7EGA"
+   },
+   {
+    "q": "A student is making a times tables quiz. Use decomposition to give three smaller problems to solve.",
+    "marks": 3,
+    "answer": [
+     "Choose the numbers for each question.",
+     "Take in the player’s answer and check it.",
+     "Keep the score and show it at the end."
+    ],
+    "video": "2UH1k0MWQto"
+   },
+   {
+    "q": "State the shape used in a flowchart for: (a) a decision, (b) an input or output, (c) a process.",
+    "marks": 3,
+    "answer": [
+     "(a) A diamond",
+     "(b) A parallelogram",
+     "(c) A rectangle"
+    ],
+    "video": "sjozcg_rDMA"
+   },
+   {
+    "q": "Complete a trace table for this algorithm.",
+    "marks": 4,
+    "code": "n = 20\ncount = 0\nwhile n > 1\n   n = n DIV 2\n   count = count + 1\nendwhile\nprint(count)",
+    "answer": [
+     "The loop runs four times and the output is 4."
+    ],
+    "answer_table": [
+     [
+      "n",
+      "count",
+      "Output"
+     ],
+     [
+      "20",
+      "0",
+      ""
+     ],
+     [
+      "10",
+      "1",
+      ""
+     ],
+     [
+      "5",
+      "2",
+      ""
+     ],
+     [
+      "2",
+      "3",
+      ""
+     ],
+     [
+      "1",
+      "4",
+      ""
+     ],
+     [
+      "",
+      "",
+      "4"
+     ]
+    ],
+    "note": "5 DIV 2 is 2, because DIV gives a whole number.",
+    "video": "dAUmdvoifiE"
+   },
+   {
+    "q": "Show how a binary search finds 35 in this list: 4, 9, 13, 21, 28, 35, 42.",
+    "marks": 3,
+    "answer": [
+     "The middle item is 21. 35 is larger, so ignore 21 and everything before it.",
+     "The list is now 28, 35, 42. The middle item is 35.",
+     "This matches, so the item has been found."
+    ],
+    "video": "ZUvNNDgNtSE"
+   },
+   {
+    "q": "A list of names is not in alphabetical order. State which search should be used, and why.",
+    "marks": 2,
+    "answer": [
+     "A linear search. A binary search only works when the list is in order."
+    ],
+    "video": "hsGLn2RtYfI"
+   },
+   {
+    "q": "Show the list 7, 3, 9, 2, 5 after one pass of a bubble sort into ascending order.",
+    "marks": 2,
+    "answer": [
+     "3, 7, 2, 5, 9"
+    ],
+    "note": "After the first pass, the largest item is always in its final place.",
+    "video": "yPiSIDMzfn8"
+   },
+   {
+    "q": "Show each step of an insertion sort that puts 6, 2, 8, 1 into ascending order.",
+    "marks": 3,
+    "answer": [
+     "Insert 2: 2, 6, 8, 1",
+     "Insert 8: 2, 6, 8, 1 (it is already in place)",
+     "Insert 1: 1, 2, 6, 8"
+    ],
+    "video": "I73aQ2w9wp8"
+   },
+   {
+    "q": "The last step of a merge sort joins 2, 9, 11 and 4, 5, 12. Describe how the two lists are merged.",
+    "marks": 3,
+    "answer": [
+     "Compare the first item in each list and move the smaller one to the new list. 2 goes first.",
+     "Repeat with the items that are left: 4, then 5, then 9, then 11.",
+     "One list is now empty, so move the rest of the other list. The result is 2, 4, 5, 9, 11, 12."
+    ],
+    "video": "WgMbFLl-WDA"
+   }
+  ]
+ },
+ "2.2": {
+  "facts": [
+   "The three basic constructs are sequence, selection and iteration. A for loop is count-controlled. A while loop is condition-controlled.",
+   "DIV gives the whole number part of a division, and MOD gives the remainder.",
+   "Choose the data type that suits the data: integer, real, Boolean, character or string. Casting changes a value from one type to another.",
+   "Arrays hold several items of the same type under one name. Positions start at 0. Records can hold fields of different types.",
+   "In SQL, SELECT chooses the fields, FROM chooses the table and WHERE sets the condition.",
+   "A function returns a value. A procedure doesn’t. A local variable only exists inside its own subprogram."
+  ],
+  "questions": [
+   {
+    "q": "A program stores the number of minutes in an hour, and a player’s score. State which should be a constant and which should be a variable, and why.",
+    "marks": 2,
+    "answer": [
+     "Minutes in an hour is a constant, because it never changes while the program runs.",
+     "The score is a variable, because it changes during the game."
+    ],
+    "video": "jdtoDl1lWY8"
+   },
+   {
+    "q": "47 eggs are packed into boxes of 6. State the value of 47 DIV 6 and 47 MOD 6, and what each one tells you.",
+    "marks": 2,
+    "answer": [
+     "47 DIV 6 is 7: there are 7 full boxes.",
+     "47 MOD 6 is 5: there are 5 eggs left over."
+    ],
+    "video": "8ur73-o_Rtk"
+   },
+   {
+    "q": "State the most suitable data type for: (a) the number of pages in a book, (b) a price in pounds and pence, (c) whether a customer is a member, (d) a phone number.",
+    "marks": 4,
+    "answer": [
+     "(a) Integer",
+     "(b) Real",
+     "(c) Boolean",
+     "(d) String, because it can start with 0 and is not used in calculations"
+    ],
+    "video": "A3xUO9hZBnU"
+   },
+   {
+    "q": "Write an algorithm that keeps asking for a number until it is between 1 and 10, including 1 and 10. It then outputs Accepted.",
+    "marks": 4,
+    "answer": [
+     "One way, using OCR Exam Reference Language:"
+    ],
+    "answer_code": "num = int(input(\"Enter a number\"))\nwhile num < 1 OR num > 10\n   num = int(input(\"Enter a number\"))\nendwhile\nprint(\"Accepted\")",
+    "note": "Check the input inside the loop, both parts of the condition, and that 1 and 10 are allowed.",
+    "video": "F4cA1Im2BVo"
+   },
+   {
+    "q": "The variable word holds \"SUNFLOWER\". State the value of each expression.",
+    "marks": 3,
+    "code": "word.length\nword.left(3)\nword.substring(3, 4)",
+    "answer": [
+     "word.length is 9",
+     "word.left(3) is \"SUN\"",
+     "word.substring(3, 4) is \"FLOW\""
+    ],
+    "note": "Positions start at 0. The second number in substring is how many characters to take.",
+    "video": "o2_KMUgdgWM"
+   },
+   {
+    "q": "The array temps holds [12, 15, 9, 18, 11]. Write an algorithm that counts how many values are above 11, and outputs the count.",
+    "marks": 4,
+    "answer": [
+     "The output is 3."
+    ],
+    "answer_code": "count = 0\nfor i = 0 to 4\n   if temps[i] > 11 then\n      count = count + 1\n   endif\nnext i\nprint(count)",
+    "video": "Fucq4m5iQZM"
+   },
+   {
+    "q": "The table Plants has the fields Name, Type, Height and Price. Write an SQL statement to show the name and price of every shrub that costs less than £5.",
+    "marks": 4,
+    "answer": [
+     "The Type field holds the word Shrub for these plants."
+    ],
+    "answer_code": "SELECT Name, Price\nFROM Plants\nWHERE Type = \"Shrub\" AND Price < 5",
+    "video": "xyr8iofq-nc"
+   },
+   {
+    "q": "Cinema tickets cost £8 each. An order of 10 or more tickets gets £5 off the total. Write a function that takes the number of tickets and returns the total cost.",
+    "marks": 4,
+    "answer": [
+     "One way, using OCR Exam Reference Language:"
+    ],
+    "answer_code": "function cost(tickets)\n   total = tickets * 8\n   if tickets >= 10 then\n      total = total - 5\n   endif\n   return total\nendfunction",
+    "note": "Use the parameter, not a new input. Return the total, don’t print it. cost(10) returns 75.",
+    "video": "nqWUXeq0PRk"
+   },
+   {
+    "q": "Write an algorithm that outputs every line in the text file members.txt.",
+    "marks": 4,
+    "answer": [
+     "One way, using OCR Exam Reference Language:"
+    ],
+    "answer_code": "file = open(\"members.txt\")\nwhile NOT file.endOfFile()\n   print(file.readLine())\nendwhile\nfile.close()",
+    "video": "pZqfZvJy9hs"
+   },
+   {
+    "q": "Explain one benefit of using local variables in a subprogram.",
+    "marks": 2,
+    "answer": [
+     "A local variable can’t be changed by accident from another part of the program. This makes errors less likely, and the subprogram is easier to reuse."
+    ],
+    "video": "wZZ5jIVhJp8"
+   }
+  ]
+ },
+ "2.3": {
+  "facts": [
+   "Defensive design means planning for mistakes and misuse. It includes input validation and authentication.",
+   "Code is easier to maintain when it has subprograms, sensible names, indentation and comments.",
+   "Iterative testing happens during development. Final testing happens at the end, against the requirements.",
+   "A syntax error breaks the rules of the language, so the program won’t run or be translated. A logic error lets it run but gives the wrong result.",
+   "Test data can be normal, boundary, invalid or erroneous."
+  ],
+  "questions": [
+   {
+    "q": "Name the validation check that would: (a) make sure a month is from 1 to 12, (b) make sure a name has not been left blank, (c) make sure a password has at least 8 characters.",
+    "marks": 3,
+    "answer": [
+     "(a) A range check",
+     "(b) A presence check",
+     "(c) A length check"
+    ],
+    "video": "tJYTTDug2K0"
+   },
+   {
+    "q": "A shop’s website asks for a quantity. It accepts whole numbers from 1 to 20. Give one example each of normal, boundary, invalid and erroneous test data.",
+    "marks": 4,
+    "answer": [
+     "Normal: 7",
+     "Boundary: 1 or 20",
+     "Invalid: 25, because it is a whole number but outside the range",
+     "Erroneous: \"ten\", because it is the wrong data type"
+    ],
+    "video": "TjoPsOArZm4"
+   },
+   {
+    "q": "Describe the difference between iterative testing and final testing.",
+    "marks": 2,
+    "answer": [
+     "Iterative testing is done again and again while the program is being written, often on one module at a time. Final testing is done when the program is finished, to check that all of it meets the requirements."
+    ],
+    "video": "GVdAq0upFgo"
+   },
+   {
+    "q": "State whether each of these is a syntax error or a logic error: (a) a missing closing bracket, (b) dividing by 4 to find the average of 5 numbers, (c) typing pront for print.",
+    "marks": 3,
+    "answer": [
+     "(a) Syntax error",
+     "(b) Logic error",
+     "(c) Syntax error"
+    ],
+    "video": "YusNR5ICtiA"
+   },
+   {
+    "q": "Entry to a museum is free for children under 5 and for adults aged 65 or over. This line has two errors. Write the correct line.",
+    "marks": 2,
+    "code": "if age < 5 AND age > 65 then",
+    "answer": [
+     "AND must be OR, because nobody can be both under 5 and over 65.",
+     "> must be >=, so that people aged exactly 65 are included."
+    ],
+    "answer_code": "if age < 5 OR age >= 65 then",
+    "video": "YusNR5ICtiA"
+   },
+   {
+    "q": "Another programmer finds this code hard to understand. Give two changes that would make it easier to maintain, and rewrite it.",
+    "marks": 3,
+    "code": "x = y * 0.2",
+    "answer": [
+     "Use names that say what each value is.",
+     "Add a comment, and store the VAT rate as a constant."
+    ],
+    "answer_code": "const VATRATE = 0.2\n// work out the VAT on one item\nvat = price * VATRATE",
+    "video": "cKE4VjwOfSo"
+   },
+   {
+    "q": "Explain how authentication makes an online banking app more robust.",
+    "marks": 2,
+    "answer": [
+     "It checks who the user is, for example with a password and a code sent to their phone. This stops other people from getting into the account."
+    ],
+    "video": "cku4kpgDV1c"
+   }
+  ]
+ },
+ "2.4": {
+  "facts": [
+   "An AND gate outputs 1 only when both inputs are 1. An OR gate outputs 1 when at least one input is 1. A NOT gate reverses its input.",
+   "A truth table lists every combination of inputs. Two inputs need 4 rows, and three inputs need 8.",
+   "Work through a logic diagram one gate at a time, from the inputs to the output.",
+   "Use brackets to show which part of an expression is worked out first."
+  ],
+  "questions": [
+   {
+    "q": "State the output of: (a) an AND gate with inputs 1 and 0, (b) an OR gate with inputs 1 and 0, (c) a NOT gate with input 1.",
+    "marks": 3,
+    "answer": [
+     "(a) 0",
+     "(b) 1",
+     "(c) 0"
+    ],
+    "video": "MYI_CnQ-ZbY"
+   },
+   {
+    "q": "Complete a truth table for Q = NOT (A OR B).",
+    "marks": 2,
+    "answer": [
+     "Work out A OR B first, then reverse it."
+    ],
+    "answer_table": [
+     [
+      "A",
+      "B",
+      "Q"
+     ],
+     [
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "1",
+      "0"
+     ]
+    ],
+    "video": "MYI_CnQ-ZbY"
+   },
+   {
+    "q": "Complete a truth table for Q = (NOT A) OR B.",
+    "marks": 2,
+    "answer": [
+     "Q is 0 in only one row, when A is 1 and B is 0."
+    ],
+    "answer_table": [
+     [
+      "A",
+      "B",
+      "Q"
+     ],
+     [
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "1",
+      "1"
+     ]
+    ],
+    "video": "MYI_CnQ-ZbY"
+   },
+   {
+    "q": "Work out Q = (A AND B) OR (NOT C) when A = 1, B = 0 and C = 1.",
+    "marks": 2,
+    "answer": [
+     "A AND B is 0, and NOT C is 0.",
+     "0 OR 0 is 0, so Q = 0."
+    ],
+    "video": "I5UurtLP_0w"
+   },
+   {
+    "q": "A shop’s alarm sounds (Q) when it is switched on (S) and either the door is opened (D) or a window is broken (W). Write the logic expression.",
+    "marks": 2,
+    "answer": [
+     "Q = S AND (D OR W)"
+    ],
+    "note": "Without the brackets, a broken window would set off the alarm even when it is switched off.",
+    "video": "I5UurtLP_0w"
+   },
+   {
+    "q": "State how many rows are needed in the truth table for the shop’s alarm, and explain why.",
+    "marks": 2,
+    "answer": [
+     "8 rows. There are three inputs and each can be 0 or 1, so there are 2 × 2 × 2 = 8 combinations."
+    ],
+    "video": "I5UurtLP_0w"
+   }
+  ]
+ },
+ "2.5": {
+  "facts": [
+   "High-level languages are close to English and work on different types of computer. Low-level languages are written for one type of processor.",
+   "Computers only run machine code, so high-level code has to be translated.",
+   "A compiler translates the whole program at once and makes an executable file. An interpreter translates and runs one line at a time.",
+   "An IDE brings together an editor, error diagnostics, a run-time environment and a translator."
+  ],
+  "questions": [
+   {
+    "q": "Give two differences between high-level and low-level languages.",
+    "marks": 4,
+    "answer": [
+     "High-level code uses words close to English, so it is easier to read. Low-level code uses short codes or binary, so it is harder to read.",
+     "High-level code can be translated for different types of processor. Low-level code is written for one type of processor."
+    ],
+    "video": "O8Kym9y7Wj0"
+   },
+   {
+    "q": "Compare how a compiler and an interpreter translate a program.",
+    "marks": 4,
+    "answer": [
+     "A compiler translates the whole program at once, whereas an interpreter translates and runs it one line at a time.",
+     "A compiler makes an executable file that runs without translating again. With an interpreter, the program is translated every time it runs."
+    ],
+    "video": "aGloOOmICXQ"
+   },
+   {
+    "q": "A company sells a puzzle game. Explain why it gives customers a compiled version.",
+    "marks": 2,
+    "answer": [
+     "Customers can run it without having a translator. They also can’t see the source code, so it is harder to copy or change."
+    ],
+    "video": "aGloOOmICXQ"
+   },
+   {
+    "q": "A student wants to test each part of a program while writing it. Explain why an interpreter is helpful.",
+    "marks": 2,
+    "answer": [
+     "It runs the code line by line and stops when it reaches an error. The student can test an unfinished program, and see where the problem is."
+    ],
+    "video": "aGloOOmICXQ"
+   },
+   {
+    "q": "Name the IDE tool that: (a) lets you type and change code, (b) shows where errors are, (c) lets you run the program and see its output, (d) turns the code into machine code.",
+    "marks": 4,
+    "answer": [
+     "(a) Editor",
+     "(b) Error diagnostics",
+     "(c) Run-time environment",
+     "(d) Translator"
+    ],
+    "video": "wO1egw0ktRI"
+   },
+   {
+    "q": "The program for a pacemaker is written in a low-level language. Suggest two reasons why.",
+    "marks": 2,
+    "answer": [
+     "It can use very little memory and run efficiently, which saves the battery.",
+     "It gives direct control of the hardware."
+    ],
+    "video": "O8Kym9y7Wj0"
+   }
+  ]
+ }
+}

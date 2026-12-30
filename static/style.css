@@ -91,6 +91,21 @@ input,select{font:400 1.05rem/1.3 var(--sans);color:var(--ink);background:#fff;b
 .course-name{color:var(--t);font-weight:600}
 .guide{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:2rem;margin-top:1.4rem;align-items:center}
 .guide img{width:100%;height:auto;display:block;border-radius:.4rem;box-shadow:0 2px 14px rgba(11,17,36,.3)}
+/* ---- practice questions */
+.stage>h2+p,.stage>h2+ul{margin-top:1rem}
+.practice{margin:1.4rem 0 0;padding:0;list-style:none;counter-reset:q;max-width:46rem}
+.practice>li{counter-increment:q;position:relative;padding:1.1rem 0 1.1rem 2.6rem;border-bottom:1px solid var(--rule)}
+.practice>li::before{content:counter(q);position:absolute;left:0;top:1.1rem;font-weight:600;color:var(--t)}
+.practice p{margin-bottom:.6rem}
+.parts{list-style:none;margin:0 0 .6rem;padding:0}
+.marks{color:var(--muted);white-space:nowrap}
+.practice summary{display:inline-block;padding:.35rem 0;color:var(--t);font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.18em}
+.practice summary:hover{text-decoration-thickness:.16em}
+.answer{border-left:4px solid var(--c);padding:.2rem 0 .1rem 1rem;margin:.4rem 0 .3rem}
+.practice pre{margin:.3rem 0 .9rem;padding:.8rem 1rem;background:#fff;border:1px solid var(--rule);border-radius:.6rem;overflow-x:auto;font:400 1rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+.practice pre code{font:inherit}
+.practice table{border-collapse:collapse;margin:.3rem 0 .9rem;background:#fff}
+.practice th,.practice td{border:1px solid var(--rule);padding:.3rem .9rem;text-align:center;height:2.1rem}
 /* ---- unit and topic lists */
 .units{list-style:none;margin:1.2rem 0 0;padding:0}
 .units>li{border-bottom:1px solid var(--rule);padding:1.1rem 0;display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:.25rem 2rem}

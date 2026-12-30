@@ -386,16 +386,49 @@ def course_and_topics(c, crumbs):
         topic_page(c, t, crumbs + [(path, short)])
 
 
+PRACTICE = json.loads((ROOT / "data/practice.json").read_text("utf-8"))
+
+
+def practice(p, ref, vids):
+    """Practice questions with answers a student opens. Works without JavaScript."""
+    lookup = {v["id"]: v for v in vids}
+    out = ""
+    for n, x in enumerate(PRACTICE[ref]["questions"], 1):
+        a = "".join(f"<p>{e(line)}</p>" for line in x["answer"])
+        if x.get("answer_code"):
+            a += f'<pre tabindex="0"><code>{e(x["answer_code"])}</code></pre>'
+        if x.get("answer_table"):
+            top, *body = x["answer_table"]
+            a += ("<table><thead><tr>" + "".join(f'<th scope="col">{e(h)}</th>' for h in top) + "</tr></thead><tbody>"
+                  + "".join("<tr>" + "".join(f"<td>{e(d)}</td>" for d in row) + "</tr>" for row in body) + "</tbody></table>")
+        if x.get("note"):
+            a += f'<p class="note">{e(x["note"])}</p>'
+        v = lookup.get(x.get("video"))
+        if v:
+            a += f'<p>Not sure? Watch <a href="{p.u(path_of(v))}">{e(v["short_title"])}</a>.</p>'
+        code = f'<pre tabindex="0"><code>{e(x["code"])}</code></pre>' if x.get("code") else ""
+        ask, *parts = re.split(r",? (?=\([a-d]\) )", x["q"])
+        marks = f' <span class="marks">[{plural(x["marks"], "mark")}]</span>'
+        stem = f"<p>{e(ask)}{marks}</p>" + ('<ul class="parts">' + "".join(f"<li>{e(s.rstrip('.'))}</li>" for s in parts) + "</ul>" if parts else "")
+        out += (f'<li>{stem}{code}'
+                f'<details><summary>Show the answer<span class="vh"> to question {n}</span></summary><div class="answer">{a}</div></details></li>')
+    return (f'<section class="wrap stage" id="practice"><h2>Practice questions</h2><p>Try each one before you open the answer. '
+            f'These questions were written for this website. They are not OCR exam questions, and the marks are only a guide.</p>'
+            f'<ol class="practice">{out}</ol></section>')
+
+
 def topic_page(c, t, crumbs):
     ks3 = c in KS3
     vids, short = topic_lessons(c, t), COURSES[c][4]
     path = topic_path(c, t)
     intro = INTROS.get((c, t))
     name = f"{short} {t}" if ks3 else t
-    p = Page(path, f"{name} | {'KS3 Computing videos' if ks3 else 'OCR GCSE Computer Science J277'}",
+    p = Page(path, f"{name} | KS3 Computing videos" if ks3 else f"{name} | OCR GCSE J277 videos and questions",
              clip(f"{plural(len(vids), 'free video')} on {t if ks3 else t[4:].lower()} for "
                   f"{short + ' Computing' if ks3 else 'OCR GCSE Computer Science J277, topic ' + t[:3]}, in order: "
-                  + "; ".join(v["short_title"] for v in vids[:3]) + " and more."),
+                  + "; ".join(v["short_title"] for v in vids[:3]) + " and more.") if ks3 else
+             clip(f"Revise {t[4:].lower().replace('ides', 'IDEs').replace('boolean', 'Boolean')} for OCR GCSE Computer Science J277 {t[:3]}: {plural(len(vids), 'video')}, key facts and "
+                  f"{len(PRACTICE[t[:3]]['questions'])} practice questions with answers."),
              course=c, crumbs=crumbs, image=intro or vids[0])
     blurb = unit_blurbs(c).get(t)
     lead = (e(sentence(blurb)) + " " if blurb else "") + f"{plural(len(vids), 'short video')}, " + (
@@ -416,11 +449,17 @@ def topic_page(c, t, crumbs):
                      f'with starter files and a challenge sheet for each episode. <a href="{p.u("python/")}">Go to Python with Mr P</a></p></section>')
     if intro:
         main = f'<section class="wrap watch"><div>{p.player(intro)}</div><div><h2 style="margin-top:0">What you will learn</h2>{ul(intro["learning_objectives"])}</div></section>' + main
+    if not ks3:
+        main += practice(p, t[:3], vids)
+        facts = f'<section class="wrap stage"><h2>Key facts</h2>{ul(PRACTICE[t[:3]]["facts"])}</section>'
+        first, rest = main.split("</section>", 1) if intro else ("", main)
+        main = (first + "</section>" if intro else "") + facts + rest
     ts = topics(c)
     i = ts.index(t)
     main += pager(p, (topic_path(c, ts[i - 1]), ts[i - 1]) if i else None,
                   (topic_path(c, ts[i + 1]), ts[i + 1]) if i + 1 < len(ts) else None, "unit" if ks3 else "topic")
-    p.write(p.head(t, lead, playlist_link(c, t), COURSES[c][1]), main)
+    jump = "" if ks3 else '<a href="#practice">Go to the practice questions</a>'
+    p.write(p.head(t, lead, jump + playlist_link(c, t), COURSES[c][1]), main)
 
 
 def ul(items):
@@ -587,7 +626,7 @@ def revision_page():
         f'<li><a href="{p.u(topic_path(c, t))}">{e(t)}</a></li>' for t in topics(c)) + "</ul></div>" for c in PAPERS)
     last = [ex[n] for n in (11, 7, 5, 12) if n in ex]
     main = whole_papers(p) + f"""<section class="wrap sec"><h2>How to use the videos</h2><div class="cols">
-<div><h3>Find the gap</h3><p>Choose a topic below. Before you press play, write down what you already know about it.</p></div>
+<div><h3>Find the gap</h3><p>Choose a topic below and try its practice questions. The ones you can’t answer show you which videos to watch.</p></div>
 <div><h3>Watch, then close it</h3><p>Watch one video, then explain the idea in your own words without looking. Go back to the part you missed.</p></div>
 <div><h3>Answer a question</h3><p>Try an exam question on the same topic and mark it with the mark scheme. OCR publishes both on <a href="{OCR_PAGE}">its J277 page</a>.</p></div></div></section>
 <section class="wrap sec"><h2>Topics</h2><div class="cols two">{lists}</div></section>
