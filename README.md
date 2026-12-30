@@ -23,6 +23,7 @@ python3 tools/import_catalogue.py /path/to/catalogue.json   # new or changed vid
 python3 build.py                                            # writes dist/
 python3 tests/check.py --live                               # must pass before publishing
 python3 -m unittest tests.test_update                       # after changing the update script
+python3 -m unittest tests.test_teach_computing              # after changing data/teach_computing.json
 ```
 
 Add `--refresh-thumbs` to the first command after thumbnails change on YouTube.
@@ -50,3 +51,7 @@ Add `--refresh-thumbs` to the first command after thumbnails change on YouTube.
 Revert the commit on `main`. The workflow then publishes the previous version.
 
 Fonts: Inter, SIL Open Font Licence. Independent resource, not affiliated with or endorsed by OCR.
+
+## Teach Computing lessons
+
+`data/teach_computing.json` lists the Teach Computing Curriculum lesson each KS3 video supports. It feeds the unit pages, video pages, video map and search. An entry with `"confirmed": false` stays off the site until Olly has checked it; delete that line to show it. Keep the wording to "supports", and never suggest that Teach Computing endorses the videos.

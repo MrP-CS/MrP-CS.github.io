@@ -1,0 +1,820 @@
+{
+ "source": "https://teachcomputing.org/curriculum/key-stage-3 (titles read 30 December 2026)",
+ "note": "Which Teach Computing Curriculum lesson each KS3 video supports. \"confirmed\": false keeps a match off the site until Olly has checked it.",
+ "units": [
+  {
+   "year": 7,
+   "unit": "micro:bit",
+   "their_unit": "Using the micro:bit for primary to secondary transition",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/using-the-microbit-for-primary-to-secondary-transition",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Microbit countdown",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/using-the-microbit-for-primary-to-secondary-transition/using-the-microbit-for-primary-to-secondary-transition-ks3",
+     "video": "DcAEYrr-D0Q"
+    },
+    {
+     "number": 2,
+     "title": "Basketball throw strength",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/using-the-microbit-for-primary-to-secondary-transition/basketball-throw-strength",
+     "video": "laxDYUYX4v4"
+    }
+   ]
+  },
+  {
+   "year": 7,
+   "unit": "Creative media",
+   "their_unit": "Clear messaging in digital media",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/clear-messaging-in-digital-media",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Get the message across",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/clear-messaging-in-digital-media/get-the-message-across",
+     "video": "_5-5q6BMzu4"
+    },
+    {
+     "number": 2,
+     "title": "Poster making",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/clear-messaging-in-digital-media/poster-making",
+     "video": "vPlIGDusU-8"
+    },
+    {
+     "number": 3,
+     "title": "Brand",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/clear-messaging-in-digital-media/brand",
+     "video": "KDrogW0b4us"
+    },
+    {
+     "number": 4,
+     "title": "Creating a brand",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/clear-messaging-in-digital-media/creating-a-brand",
+     "video": "dlqxdp0nb0Q"
+    },
+    {
+     "number": 5,
+     "title": "Adding content",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/clear-messaging-in-digital-media/adding-content",
+     "video": "AQmPyPltkJM"
+    },
+    {
+     "number": 6,
+     "title": "Presenting",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/clear-messaging-in-digital-media/presenting",
+     "video": "gjidmGsBByE"
+    }
+   ]
+  },
+  {
+   "year": 7,
+   "unit": "Networks",
+   "their_unit": "Networks from semaphores to the Internet",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/networks-from-semaphores-to-the-internet",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Computer networks and protocols",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/networks-from-semaphores-to-the-internet/computer-networks-and-protocols",
+     "video": "BVsGoF7F7Ik"
+    },
+    {
+     "number": 2,
+     "title": "Networking hardware",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/networks-from-semaphores-to-the-internet/networking-hardware",
+     "video": "_5mfRfDT3Bc"
+    },
+    {
+     "number": 3,
+     "title": "Wired and wireless networks",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/networks-from-semaphores-to-the-internet/wired-and-wireless-networks",
+     "video": "WF-tdp2Ac3c"
+    },
+    {
+     "number": 4,
+     "title": "The Internet",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/networks-from-semaphores-to-the-internet/the-internet",
+     "video": "WnzuaKPeFOA"
+    },
+    {
+     "number": 5,
+     "title": "Internet services",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/networks-from-semaphores-to-the-internet/internet-services",
+     "video": "llprPEL82wM"
+    },
+    {
+     "number": 6,
+     "title": "The World Wide Web",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/networks-from-semaphores-to-the-internet/the-world-wide-web",
+     "video": "RuvLm9eRfdY"
+    }
+   ]
+  },
+  {
+   "year": 7,
+   "unit": "Programming in Scratch",
+   "their_unit": "Programming essentials in Scratch – part I",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-i",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Introduction to programming and sequencing",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-i/introduction-to-programming-and-sequencing",
+     "video": "JXR5xWhk-iY"
+    },
+    {
+     "number": 2,
+     "title": "Sequence and variables",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-i/sequence-and-variables",
+     "video": "GheN_hQxzjE"
+    },
+    {
+     "number": 3,
+     "title": "Selection",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-i/selection",
+     "video": "cZdjNycsdWQ"
+    },
+    {
+     "number": 4,
+     "title": "Operators",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-i/operators",
+     "video": "FZMg1DGNSys"
+    },
+    {
+     "number": 5,
+     "title": "Count-controlled iteration",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-i/count-controlled-iteration",
+     "video": "SbB41rnZgWA"
+    },
+    {
+     "number": 6,
+     "title": "Problem-solving",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-i/problem-solving",
+     "video": "DuU4PlP_378"
+    }
+   ]
+  },
+  {
+   "year": 7,
+   "unit": "Programming in Scratch",
+   "their_unit": "Programming essentials in Scratch – part II",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-ii",
+   "lessons": [
+    {
+     "number": 7,
+     "title": "You’ve got the moves!",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-ii/you-ve-got-the-moves",
+     "video": "8bKFnZgg84s"
+    },
+    {
+     "number": 8,
+     "title": "Fly cat, fly!",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-ii/fly-cat-fly",
+     "video": "-BrCkxk5nJA"
+    },
+    {
+     "number": 9,
+     "title": "Loop de loop!",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-ii/loop-de-loop",
+     "video": "-LrN7JZCNus"
+    },
+    {
+     "number": 10,
+     "title": "Treasure those lists!",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-ii/treasure-those-lists",
+     "video": "ES2mlPHy3cE"
+    },
+    {
+     "number": 11,
+     "title": "Translate this! Part 1",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-ii/translate-this-part-1",
+     "video": "vcfnSMUHl-E"
+    },
+    {
+     "number": 12,
+     "title": "Translate this! Part 2",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/programming-essentials-in-scratch-part-ii/translate-this-part-2",
+     "video": "_rj9evApR0Y"
+    }
+   ]
+  },
+  {
+   "year": 7,
+   "unit": "Spreadsheets",
+   "their_unit": "Modelling data using spreadsheets",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/modelling-data-spreadsheets",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Getting to know a spreadsheet",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/modelling-data-spreadsheets/getting-to-know-a-spreadsheet",
+     "video": "Z-nqiTSYWeU"
+    },
+    {
+     "number": 2,
+     "title": "Quick calculations",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/modelling-data-spreadsheets/quick-calculations",
+     "video": "KxIP3HhvglY"
+    },
+    {
+     "number": 3,
+     "title": "Collecting data",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/modelling-data-spreadsheets/collecting-data",
+     "video": "PNGKiTrwC2U"
+    },
+    {
+     "number": 4,
+     "title": "Become a data master!",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/modelling-data-spreadsheets/become-a-data-master",
+     "video": "23F5U4GQBKI"
+    },
+    {
+     "number": 5,
+     "title": "Level up your data skills!",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/modelling-data-spreadsheets/level-up-your-data-skills",
+     "video": "dHITnNaMMoM"
+    },
+    {
+     "number": 6,
+     "title": "Assessment",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/modelling-data-spreadsheets/assessment",
+     "video": "TtkBz3wIego"
+    }
+   ]
+  },
+  {
+   "year": 7,
+   "unit": "Using media",
+   "their_unit": "Using media – Gaining support for a cause",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/using-media-gaining-support-for-a-cause",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Features of a word processor",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/using-media-gaining-support-for-a-cause/features-of-a-word-processor",
+     "video": "tVhzxZ0Wfxg"
+    },
+    {
+     "number": 2,
+     "title": "Licensing appropriate images",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/using-media-gaining-support-for-a-cause/licensing-appropriate-images",
+     "video": "czQCgqZu0HM"
+    },
+    {
+     "number": 3,
+     "title": "The credibility of sources",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/using-media-gaining-support-for-a-cause/the-credibility-of-sources",
+     "video": "x0tQPFqx6N8"
+    },
+    {
+     "number": 4,
+     "title": "Research and plan your blog",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/using-media-gaining-support-for-a-cause/research-and-plan-your-blog",
+     "video": "CKUS0GvxYcI"
+    },
+    {
+     "number": 5,
+     "title": "Promoting your cause",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/using-media-gaining-support-for-a-cause/promoting-your-cause",
+     "video": "V6ejCUK1_kI"
+    },
+    {
+     "number": 6,
+     "title": "Project completion and assessment",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/using-media-gaining-support-for-a-cause/project-completion-and-assessment",
+     "video": "7gXmPduG6KM"
+    }
+   ]
+  },
+  {
+   "year": 8,
+   "unit": "Vector graphics",
+   "their_unit": "Media – Vector graphics",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/media-vector-graphics",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Get into shapes",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-vector-graphics/get-into-shapes",
+     "video": "CICFoC4LiCw"
+    },
+    {
+     "number": 2,
+     "title": "Working with multiple objects",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-vector-graphics/paths-united",
+     "video": "g2UrM3YEomg"
+    },
+    {
+     "number": 3,
+     "title": "Paths",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-vector-graphics/icon-challenges",
+     "video": "-vEoq48-tyg"
+    },
+    {
+     "number": 4,
+     "title": "What will you make?",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-vector-graphics/what-will-you-make",
+     "video": "e8wOOcPRy2Q"
+    },
+    {
+     "number": 5,
+     "title": "Behind the scenes",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-vector-graphics/under-the-hood",
+     "video": "29vPaALG9ik"
+    },
+    {
+     "number": 6,
+     "title": "Showcase",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-vector-graphics/showcase",
+     "video": "x-tOjYf2Kmg"
+    }
+   ]
+  },
+  {
+   "year": 8,
+   "unit": "Computing systems",
+   "their_unit": "Layers of computing systems",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/computing-systems",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Get in gear",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/computing-systems/get-in-gear",
+     "video": "GEEnRliKC48"
+    },
+    {
+     "number": 2,
+     "title": "Under the hood",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/computing-systems/under-the-hood",
+     "video": "1db8oEQOgMc"
+    },
+    {
+     "number": 3,
+     "title": "Orchestra conductor",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/computing-systems/orchestra-conductor",
+     "video": "mLHoxoF7DE8"
+    },
+    {
+     "number": 4,
+     "title": "It’s only logical",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/computing-systems/it-s-only-logical",
+     "video": "GzU0E3XV1jk"
+    },
+    {
+     "number": 5,
+     "title": "Thinking machines",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/computing-systems/thinking-machines",
+     "video": "_YTH81ykcN4"
+    },
+    {
+     "number": 6,
+     "title": "Sharing",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/computing-systems/sharing",
+     "video": "Tw5K8FUooNU"
+    }
+   ]
+  },
+  {
+   "year": 8,
+   "unit": "Developing for the web",
+   "their_unit": "Developing for the Web",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/developing-for-the-web",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Website building blocks",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/developing-for-the-web/website-building-blocks",
+     "video": "2WNSzI8QzN8"
+    },
+    {
+     "number": 2,
+     "title": "Words are not enough",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/developing-for-the-web/words-are-not-enough",
+     "video": "ko6jlLk2-js"
+    },
+    {
+     "number": 3,
+     "title": "Taking shortcuts",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/developing-for-the-web/taking-shortcuts",
+     "video": "jNunlaxcv6E"
+    },
+    {
+     "number": 4,
+     "title": "Searching the web",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/developing-for-the-web/searching-the-web",
+     "video": "8uzfTd2olOA"
+    },
+    {
+     "number": 5,
+     "title": "Tightening the web",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/developing-for-the-web/tightening-the-web",
+     "video": "W1Ur7Uo7nn8"
+    },
+    {
+     "number": 6,
+     "title": "Navigating the web",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/developing-for-the-web/navigating-the-web",
+     "video": "dfhlf-8RUbs"
+    }
+   ]
+  },
+  {
+   "year": 8,
+   "unit": "Representations",
+   "their_unit": "Representations – from clay to silicon",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-from-clay-to-silicon",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Across time and space",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-from-clay-to-silicon/across-time-and-space",
+     "video": "Ab00M9Y7dHs"
+    },
+    {
+     "number": 2,
+     "title": "Lights and drums",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-from-clay-to-silicon/lights-and-drums",
+     "video": "8-eg7-l7K1s"
+    },
+    {
+     "number": 3,
+     "title": "Binary digits",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-from-clay-to-silicon/binary-digits",
+     "video": "oHuP701TPaA"
+    },
+    {
+     "number": 4,
+     "title": "Numbers in binary",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-from-clay-to-silicon/numbers-in-binary",
+     "video": "prIXaeQNOgg"
+    },
+    {
+     "number": 5,
+     "title": "Large quantities",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-from-clay-to-silicon/large-quantities",
+     "video": "76WAuh1403E"
+    },
+    {
+     "number": 6,
+     "title": "Turing’s mug",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-from-clay-to-silicon/turing-s-mug",
+     "video": "Xie0zFtFodA"
+    }
+   ]
+  },
+  {
+   "year": 8,
+   "unit": "Mobile app development",
+   "their_unit": "Mobile app development",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/mobile-app-development",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Designing a mobile app",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/mobile-app-development/designing-a-mobile-app",
+     "video": "fuWUZrjS7SU"
+    },
+    {
+     "number": 2,
+     "title": "Introduction to online safety",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/mobile-app-development/introduction-to-online-safety",
+     "video": "RGLXzhN_VDQ"
+    },
+    {
+     "number": 3,
+     "title": "Understanding Mobile Phone Hardware",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/mobile-app-development/understanding-mobile-phone-hardware",
+     "video": "jt427P3Cgb4"
+    },
+    {
+     "number": 4,
+     "title": "Online Safety in App development",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/mobile-app-development/online-safety-in-app-development",
+     "video": "ca2sDFCPQxU"
+    },
+    {
+     "number": 5,
+     "title": "App development (part 1)",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/mobile-app-development/app-development-part-1",
+     "video": "v9UlWpASytw"
+    },
+    {
+     "number": 6,
+     "title": "App development (part 2)",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/mobile-app-development/app-development-part-2",
+     "video": "eYMGknHZahQ"
+    }
+   ]
+  },
+  {
+   "year": 8,
+   "unit": "Introduction to Python",
+   "their_unit": "Introduction to Python programming",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/introduction-to-python-programming",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "First steps",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/introduction-to-python-programming/first-steps",
+     "video": "C7dH4DfgIYk"
+    },
+    {
+     "number": 2,
+     "title": "Crunching numbers",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/introduction-to-python-programming/crunching-numbers",
+     "video": "Q1Timr3b9Dw"
+    },
+    {
+     "number": 3,
+     "title": "At a crossroads",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/introduction-to-python-programming/at-a-crossroads",
+     "video": "wkuGqpRx1yY"
+    },
+    {
+     "number": 4,
+     "title": "More branches",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/introduction-to-python-programming/more-branches",
+     "video": "NxMOmpQs9eg"
+    },
+    {
+     "number": 5,
+     "title": "Round and round",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/introduction-to-python-programming/round-and-round",
+     "video": "V9RRfCW6YE0"
+    },
+    {
+     "number": 6,
+     "title": "Putting it all together",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/introduction-to-python-programming/putting-it-all-together",
+     "video": "tMCO4JuMOog"
+    }
+   ]
+  },
+  {
+   "year": 9,
+   "unit": "Python with sequences of data",
+   "their_unit": "Python programming with sequences of data",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/python-programming-with-sequences-of-data",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Warm up",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/python-programming-with-sequences-of-data/warm-up",
+     "video": "b1TcVRf8k44"
+    },
+    {
+     "number": 2,
+     "title": "Playlist",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/python-programming-with-sequences-of-data/playlist",
+     "video": "ulA2EMUbkSc"
+    },
+    {
+     "number": 3,
+     "title": "In a while, crocodile",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/python-programming-with-sequences-of-data/in-a-while-crocodile",
+     "video": "73f__WXjaiM"
+    },
+    {
+     "number": 4,
+     "title": "The famous for",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/python-programming-with-sequences-of-data/the-famous-for",
+     "video": "zGhBYfqqnbE"
+    },
+    {
+     "number": 5,
+     "title": "Make a thing",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/python-programming-with-sequences-of-data/make-a-thing",
+     "video": "1j87wmEtvi8"
+    },
+    {
+     "number": 6,
+     "title": "Wrap up",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/python-programming-with-sequences-of-data/wrap-up",
+     "video": "bpdhAard2vo",
+     "confirmed": false
+    }
+   ]
+  },
+  {
+   "year": 9,
+   "unit": "3D animation",
+   "their_unit": "Media – Animations",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/media-animations",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Move, rotate, scale, colour",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-animations/move-rotate-scale-colour",
+     "video": "y_8DTBBokfs"
+    },
+    {
+     "number": 2,
+     "title": "Animation, names, parenting",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-animations/animation-names-parenting",
+     "video": "cu4QP5-YJE8"
+    },
+    {
+     "number": 3,
+     "title": "Complex models and colours",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-animations/complex-models-and-colours",
+     "video": "Og7iZdaBsuk"
+    },
+    {
+     "number": 4,
+     "title": "Organic modelling",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-animations/organic-modelling",
+     "video": "Uy3vXzw6XRc"
+    },
+    {
+     "number": 5,
+     "title": "Lights, camera, render",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-animations/lights-camera-render",
+     "video": "d4O85ADl-3I"
+    },
+    {
+     "number": 6,
+     "title": "Project",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/media-animations/project",
+     "video": "SXySkcBaj1A"
+    }
+   ]
+  },
+  {
+   "year": 9,
+   "unit": "Data science",
+   "their_unit": "Data science",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/data-science",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Delving into data science",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/data-science/delving-into-data-science",
+     "video": "lZQ3BMky9NY"
+    },
+    {
+     "number": 2,
+     "title": "Global data",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/data-science/global-data",
+     "video": "RS37NU6RDjY"
+    },
+    {
+     "number": 3,
+     "title": "Statistical state of mind",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/data-science/statistical-state-of-mind",
+     "video": "BV_QkXuRJ4M"
+    },
+    {
+     "number": 4,
+     "title": "Data for action",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/data-science/data-for-action",
+     "video": "nHOI1s3wpGw"
+    },
+    {
+     "number": 5,
+     "title": "Clean it up",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/data-science/clean-it-up",
+     "video": "a4oVb8Nzq88"
+    },
+    {
+     "number": 6,
+     "title": "Make a change",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/data-science/make-a-change",
+     "video": "iq5YkKytNHY"
+    }
+   ]
+  },
+  {
+   "year": 9,
+   "unit": "Going audiovisual",
+   "their_unit": "Representations – going audiovisual",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-going-audiovisual",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Binary mosaic",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-going-audiovisual/binary-mosaic",
+     "video": "Q_640BFzhCI"
+    },
+    {
+     "number": 2,
+     "title": "A splash of colour",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-going-audiovisual/a-splash-of-colour",
+     "video": "_YViO4hKIjw"
+    },
+    {
+     "number": 3,
+     "title": "Collage",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-going-audiovisual/collage",
+     "video": "EG8CAnNjdng"
+    },
+    {
+     "number": 4,
+     "title": "Good vibrations",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-going-audiovisual/good-vibrations",
+     "video": "xXxn7yXPQjU"
+    },
+    {
+     "number": 5,
+     "title": "Sonic playground",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-going-audiovisual/sonic-playground",
+     "video": "NxlDsYsGP7w"
+    },
+    {
+     "number": 6,
+     "title": "Always another way",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-going-audiovisual/always-another-way",
+     "video": "3-UXvyJdNls"
+    }
+   ]
+  },
+  {
+   "year": 9,
+   "unit": "Cybersecurity",
+   "their_unit": "Introduction to cybersecurity",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/cybersecurity",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "You and your data",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/cybersecurity/you-and-your-data",
+     "video": "Ow4K4FREnHA"
+    },
+    {
+     "number": 2,
+     "title": "Social engineering",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/cybersecurity/social-engineering",
+     "video": "BAR_f5DrQOY"
+    },
+    {
+     "number": 3,
+     "title": "Script kiddies",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/cybersecurity/script-kiddies",
+     "video": "mMai4vR2oWc"
+    },
+    {
+     "number": 4,
+     "title": "Rise of the bots",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/cybersecurity/rise-of-the-bots",
+     "video": "Gt0DkuJZt9Q"
+    },
+    {
+     "number": 5,
+     "title": "There’s no place like 127.0.0.1",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/cybersecurity/there-s-no-place-like-127-0-0-1",
+     "video": "YYegvm_fYl0"
+    },
+    {
+     "number": 6,
+     "title": "Under attack",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/cybersecurity/under-attack",
+     "video": "hmPtuxBp6ts"
+    }
+   ]
+  },
+  {
+   "year": 9,
+   "unit": "Physical computing",
+   "their_unit": "Applying programming skills with physical computing",
+   "url": "https://teachcomputing.org/curriculum/key-stage-3/physical-computing",
+   "lessons": [
+    {
+     "number": 1,
+     "title": "Hello physical world",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/physical-computing/hello-physical-world",
+     "video": "Bvjk98Un-a4"
+    },
+    {
+     "number": 2,
+     "title": "Bare bones",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/physical-computing/bare-bones",
+     "video": "rasxLD745Ow"
+    },
+    {
+     "number": 3,
+     "title": "Connections",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/physical-computing/connections",
+     "video": "oagzAXk5BSo"
+    },
+    {
+     "number": 4,
+     "title": "Dream it up",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/physical-computing/dream-it-up",
+     "video": "VHLIMgXthhE"
+    },
+    {
+     "number": 5,
+     "title": "Build it up",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/physical-computing/build-it-up",
+     "video": "gJsCBdhpc1I",
+     "confirmed": false
+    },
+    {
+     "number": 6,
+     "title": "Wrap it up",
+     "url": "https://teachcomputing.org/curriculum/key-stage-3/physical-computing/wrap-it-up",
+     "video": "BScNMBlpBxw"
+    }
+   ]
+  }
+ ]
+}

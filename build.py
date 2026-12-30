@@ -251,6 +251,8 @@ def rows(page, videos, level="h3"):
         if v["duration_seconds"]:
             extras.append(f'<li><span class="meta">{mins(v["duration_seconds"])}</span></li>')
         summary = f'<p class="meta">{e(v["summary"])}</p>' if v["summary"] else ""
+        if tc_name(v):
+            summary += f'<p class="meta">Supports Teach Computing {e(tc_name(v)[0].lower() + tc_name(v)[1:])}</p>'
         out.append(f'<li class="row"><a href="{page.u(path_of(v))}" tabindex="-1" aria-hidden="true">{page.thumb(v)}</a>'
                    f'<div><{level}><a href="{page.u(path_of(v))}">{e(v["short_title"])}</a></{level}>{summary}'
                    + (f'<ul class="links">{"".join(extras)}</ul>' if extras else "") + "</div></li>")
@@ -259,6 +261,15 @@ def rows(page, videos, level="h3"):
 
 def quiz(v):
     return next((r["url"] for r in v["resources"] or [] if r["type"] == "quiz"), None)
+
+
+TC_UNITS = json.loads((ROOT / "data/teach_computing.json").read_text("utf-8"))["units"]
+TC = {x["video"]: (u, x) for u in TC_UNITS for x in u["lessons"] if x.get("confirmed", True)}
+
+
+def tc_name(v):
+    """'Lesson 3: Binary digits', the Teach Computing Curriculum lesson a KS3 video supports."""
+    return f"Lesson {TC[v['id']][1]['number']}: {TC[v['id']][1]['title']}" if v["id"] in TC else ""
 
 
 def course_label(v):
@@ -435,7 +446,11 @@ def topic_page(c, t, crumbs):
         "in lesson order." if ks3 else "in specification order, one idea in each.")
     main = ""
     if ks3:
-        main += f'<section class="wrap stage"><h2>Lessons</h2>{rows(p, vids)}</section>'
+        theirs = [u for u in TC_UNITS if u["year"] == int(c[-1]) and u["unit"] == t]
+        links = " and ".join(f'<a href="{u["url"]}">{e(u["their_unit"])}</a>' for u in theirs)
+        fits = (f"These videos support the Teach Computing Curriculum {plural(len(theirs), 'unit')[2:]} {links}. They were made independently and are not endorsed by Teach Computing."
+                if theirs else "This is an extra unit. It is not part of the Teach Computing Curriculum.")
+        main += f'<section class="wrap stage"><h2>Lessons</h2><p class="meta" style="margin-top:1rem">{fits}</p>{rows(p, vids)}</section>'
     else:
         refs = sorted({v["spec_refs"][0] for v in vids})
         for r in refs:
@@ -519,6 +534,11 @@ def watch_pages():
                 right += f'<h2>{"What this video covers" if c in KS3 else "What you will learn"}</h2>{ul(v["learning_objectives"])}'
             if v["key_words"]:
                 right += '<h2>Key words</h2><ul class="words">' + "".join(f"<li>{e(k)}</li>" for k in v["key_words"]) + "</ul>"
+            if v["id"] in TC:
+                u, x = TC[v["id"]]
+                right += (f'<h2>Teach Computing Curriculum</h2><p>This video supports <a href="{x["url"]}">{e(tc_name(v))}</a>, '
+                          f'in the {short} unit <a href="{u["url"]}">{e(u["their_unit"])}</a>.</p>'
+                          '<p class="note">I made this video independently. It is not a Teach Computing resource and they haven’t endorsed it.</p>')
             if quiz(v):
                 right += (f'<h2>Homework quiz</h2><p><a href="{e(quiz(v))}">Open the quiz on Blooket</a></p>'
                           '<p class="note">Teachers can copy it for their own class. Blooket is a separate website and may ask you to sign in.</p>')
@@ -663,7 +683,7 @@ def teacher_pages():
 
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\r\n")
-    w.writerow(["Course", "Unit or topic", "J277 reference", "Lesson", "Video", "Length", "Page", "YouTube", "Homework quiz"])
+    w.writerow(["Course", "Unit or topic", "J277 reference", "Lesson", "Video", "Length", "Page", "YouTube", "Homework quiz", "Teach Computing unit", "Teach Computing lesson"])
     p = Page("teachers/video-map/", "Curriculum video map: KS3 and OCR J277 | Mr P Computer Science",
              "Every Mr P Computer Science lesson video mapped to its KS3 unit or OCR J277 specification point, with length and homework quiz.",
              crumbs=[("", "Home"), ("teachers/", "Teachers")])
@@ -676,12 +696,14 @@ def teacher_pages():
             first = ref if gcse else v["topic"] if c in KS3 else str(v["lesson_number"])
             q = quiz(v)
             body += (f'<tr><td>{e(first)}</td><td><a href="{p.u(path_of(v))}">{e(v["short_title"])}</a></td><td class="n">{mins(v["duration_seconds"])}</td>'
-                     + (f'<td>{f"<a href={chr(34)}{e(q)}{chr(34)}>Quiz<span class=vh> for {e(v["short_title"])}</span></a>" if q else "None"}</td>' if c in KS3 or gcse else "") + "</tr>")
+                     + (f'<td>{f"<a href={chr(34)}{e(q)}{chr(34)}>Quiz<span class=vh> for {e(v["short_title"])}</span></a>" if q else "None"}</td>' if c in KS3 or gcse else "")
+                     + (f"<td>{e(tc_name(v)) or 'None'}</td>" if c in KS3 else "") + "</tr>")
             w.writerow([COURSES[c][3], v["topic"], ref, v["lesson_number"], v["short_title"], mins(v["duration_seconds"]),
-                        BASE + path_of(v), f"https://www.youtube.com/watch?v={v['id']}", q or ""])
+                        BASE + path_of(v), f"https://www.youtube.com/watch?v={v['id']}", q or "",
+                        TC[v["id"]][0]["their_unit"] if v["id"] in TC else "", tc_name(v)])
         col = "J277 point" if gcse else "Unit" if c in KS3 else "Number"
         secs += (f'<section class="wrap sec {c}" id="{c}"><h2>{COURSES[c][3]}</h2><div class="scroll" tabindex="0" role="region" aria-label="{e(COURSES[c][3])} videos"><table><caption class="vh">{e(COURSES[c][3])} videos</caption>'
-                 f'<thead><tr><th scope="col">{col}</th><th scope="col">Video</th><th scope="col">Length</th>{"<th scope=col>Homework quiz</th>" if c in KS3 or gcse else ""}</tr></thead><tbody>{body}</tbody></table></div></section>')
+                 f'<thead><tr><th scope="col">{col}</th><th scope="col">Video</th><th scope="col">Length</th>{"<th scope=col>Homework quiz</th>" if c in KS3 or gcse else ""}{"<th scope=col>Teach Computing lesson</th>" if c in KS3 else ""}</tr></thead><tbody>{body}</tbody></table></div></section>')
     pages["teachers/video-map/video-map.csv"] = "\ufeff" + buf.getvalue()
     jump = "".join(f'<a href="#{c}">{COURSES[c][4]}</a>' for c in COURSES)
     p.write(p.head("Curriculum video map", "Every lesson video, by unit or specification point.",
@@ -697,7 +719,7 @@ def videos_page():
         items = ""
         for v in ordered(c) + [r for r in REVISION if r["course"] == c]:
             s = " ".join([v["short_title"], v["topic"] or "", COURSES[c][3], *(v["spec_refs"] or []), *(v["key_words"] or []),
-                          *v["learning_objectives"], *(ch["title"] for ch in v["chapters"] or [])]).lower()
+                          tc_name(v), *v["learning_objectives"], *(ch["title"] for ch in v["chapters"] or [])]).lower()
             where = v["topic"] if c in KS3 or c in PAPERS else f"{COURSES[c][4]} {v['lesson_number']}"
             items += (f'<li data-course="{c}" data-s="{e(s)}"><a href="{p.u(path_of(v))}">{e(v["short_title"])}</a>'
                       f'<span class="meta">{e(where)}</span></li>')

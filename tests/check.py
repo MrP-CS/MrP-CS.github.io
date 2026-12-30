@@ -124,7 +124,7 @@ for field in ("title", "desc"):
             bad(n, f"same {field} as {seen[getattr(d, field)]}")
         seen[getattr(d, field)] = n
 
-allowed = {"www.youtube.com", "www.ocr.org.uk", "dashboard.blooket.com", "mrp-cs.github.io"}
+allowed = {"www.youtube.com", "www.ocr.org.uk", "dashboard.blooket.com", "teachcomputing.org", "mrp-cs.github.io"}
 for u in external:
     if urllib.parse.urlsplit(u).netloc not in allowed:
         bad("external", f"unexpected site {u}")
