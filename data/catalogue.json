@@ -20157,6 +20157,207 @@
    "duration_seconds": 74,
    "learning_objectives": [],
    "hidden": true
+  },
+  {
+   "id": "lZ4TvlLB2Ww",
+   "title": "OCR GCSE Computer Science Paper 2: Complete Revision (J277) | Algorithms and Programming",
+   "short_title": "OCR GCSE Computer Science Paper 2: Complete Revision (J277)",
+   "format": "video",
+   "kind": "revision",
+   "course": "gcse-paper-2",
+   "year_group": null,
+   "papers": [
+    2
+   ],
+   "spec_refs": [],
+   "topic": "Whole-paper revision",
+   "lesson_number": null,
+   "sequence": 49,
+   "summary": "Every topic on OCR GCSE Computer Science Paper 2 (J277/02), in specification order, in one video: algorithms, programming, robust programs, Boolean logic, and languages and IDEs. It finishes with a programming masterclass: three problems, read, planned, written, traced, tested and corrected.",
+   "key_words": [],
+   "chapters": [
+    {
+     "start": "0:00",
+     "title": "Paper 2 complete revision: how to use this video"
+    },
+    {
+     "start": "0:44",
+     "title": "2.1 Algorithms: computational thinking"
+    },
+    {
+     "start": "2:46",
+     "title": "Inputs, processes and outputs"
+    },
+    {
+     "start": "3:20",
+     "title": "Structure diagrams"
+    },
+    {
+     "start": "3:33",
+     "title": "Flowcharts"
+    },
+    {
+     "start": "5:04",
+     "title": "Pseudocode and the exam reference language"
+    },
+    {
+     "start": "5:59",
+     "title": "Syntax and logic errors"
+    },
+    {
+     "start": "7:25",
+     "title": "Trace tables"
+    },
+    {
+     "start": "9:56",
+     "title": "Linear search"
+    },
+    {
+     "start": "10:52",
+     "title": "Binary search"
+    },
+    {
+     "start": "12:15",
+     "title": "Bubble sort"
+    },
+    {
+     "start": "13:52",
+     "title": "Insertion sort"
+    },
+    {
+     "start": "14:46",
+     "title": "Merge sort"
+    },
+    {
+     "start": "16:49",
+     "title": "2.2 Programming: variables and constants"
+    },
+    {
+     "start": "18:18",
+     "title": "Selection"
+    },
+    {
+     "start": "19:14",
+     "title": "Loops"
+    },
+    {
+     "start": "20:09",
+     "title": "MOD, DIV and powers"
+    },
+    {
+     "start": "21:11",
+     "title": "Comparison and Boolean operators"
+    },
+    {
+     "start": "22:32",
+     "title": "Data types and casting"
+    },
+    {
+     "start": "24:35",
+     "title": "Strings"
+    },
+    {
+     "start": "26:39",
+     "title": "File handling"
+    },
+    {
+     "start": "27:24",
+     "title": "Records"
+    },
+    {
+     "start": "27:46",
+     "title": "Arrays: 1D and 2D"
+    },
+    {
+     "start": "29:49",
+     "title": "SQL"
+    },
+    {
+     "start": "31:23",
+     "title": "Functions and procedures"
+    },
+    {
+     "start": "33:41",
+     "title": "Local and global variables"
+    },
+    {
+     "start": "34:33",
+     "title": "Random numbers"
+    },
+    {
+     "start": "35:36",
+     "title": "2.3 Robust programs: defensive design"
+    },
+    {
+     "start": "36:17",
+     "title": "Input validation"
+    },
+    {
+     "start": "37:48",
+     "title": "Maintainable code"
+    },
+    {
+     "start": "38:56",
+     "title": "Testing and test data"
+    },
+    {
+     "start": "41:34",
+     "title": "2.4 Boolean logic: gates and truth tables"
+    },
+    {
+     "start": "43:11",
+     "title": "Logic diagrams and expressions"
+    },
+    {
+     "start": "45:39",
+     "title": "2.5 High-level and low-level languages"
+    },
+    {
+     "start": "46:35",
+     "title": "Compilers and interpreters"
+    },
+    {
+     "start": "48:06",
+     "title": "The IDE"
+    },
+    {
+     "start": "49:24",
+     "title": "Programming masterclass: how it works"
+    },
+    {
+     "start": "49:56",
+     "title": "Problem one: bike hire"
+    },
+    {
+     "start": "52:33",
+     "title": "Problem two: temperatures"
+    },
+    {
+     "start": "55:09",
+     "title": "Problem three: login code"
+    },
+    {
+     "start": "58:32",
+     "title": "Final knowledge check: ten questions"
+    },
+    {
+     "start": "1:03:14",
+     "title": "What to do next"
+    }
+   ],
+   "playlist_ids": [],
+   "related_short_ids": [],
+   "resources": [
+    {
+     "type": "files",
+     "label": "Files for this video",
+     "url": "https://mrp-cs.github.io/complete-revision/"
+    }
+   ],
+   "published_at": "2026-12-30T14:04:49+00:00",
+   "duration_seconds": null,
+   "found_in": "feed",
+   "learning_objectives": []
   }
  ]
 }
