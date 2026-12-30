@@ -116,5 +116,49 @@ class Update(unittest.TestCase):
         self.assertEqual(before, (self.dir / "data/catalogue.json").read_bytes())
 
 
+class Thumbnails(unittest.TestCase):
+    """A design shown here early stays until YouTube has a different picture from the one it replaced."""
+
+    def setUp(self):
+        self.dir = pathlib.Path(tempfile.mkdtemp())
+        import_catalogue.ROOT = up.ROOT = self.dir
+        self.out = self.dir / "static/thumbs/VID.webp"
+        self.out.parent.mkdir(parents=True)
+        import_catalogue.early("VID").parent.mkdir(parents=True)
+        self.real = import_catalogue.urllib.request.urlopen
+
+    def tearDown(self):
+        import_catalogue.urllib.request.urlopen = self.real
+        shutil.rmtree(self.dir)
+
+    def picture(self, colour, kind="WEBP", size=(640, 360)):
+        from PIL import Image
+        f = io.BytesIO()
+        Image.new("RGB", size, colour).save(f, kind)
+        return f.getvalue()
+
+    def youtube_has(self, colour):
+        raw = self.picture(colour, "JPEG", (1280, 720))
+        import_catalogue.urllib.request.urlopen = lambda *a, **k: io.BytesIO(raw)
+
+    def test_early_design(self):
+        self.out.write_bytes(self.picture("purple"))
+        import_catalogue.early("VID").write_bytes(self.picture("grey"))
+        self.youtube_has("grey")
+        self.assertFalse(up.refresh_thumbnail("VID"))
+        self.assertEqual(self.out.read_bytes(), self.picture("purple"))
+        self.youtube_has("orange")
+        self.assertTrue(up.refresh_thumbnail("VID"))
+        self.assertFalse(import_catalogue.early("VID").exists())
+        self.assertTrue(import_catalogue.same_picture(self.out.read_bytes(), self.picture("orange")))
+
+    def test_ordinary_thumbnail(self):
+        self.out.write_bytes(self.picture("grey"))
+        self.youtube_has("grey")
+        self.assertFalse(up.refresh_thumbnail("VID"))
+        self.youtube_has("orange")
+        self.assertTrue(up.refresh_thumbnail("VID"))
+
+
 if __name__ == "__main__":
     unittest.main()

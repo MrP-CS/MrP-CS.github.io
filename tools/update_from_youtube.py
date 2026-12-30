@@ -168,13 +168,11 @@ def status(vid):
 
 
 def refresh_thumbnail(vid):
-    from PIL import Image, ImageChops, ImageStat
     out = ROOT / "static/thumbs" / f"{vid}.webp"
     old = out.read_bytes()
     import_catalogue.thumbnail(vid, True)
     new = out.read_bytes()
-    a, b = (Image.open(io.BytesIO(x)).convert("RGB") for x in (old, new))
-    if max(ImageStat.Stat(ImageChops.difference(a, b)).mean) < 2:
+    if import_catalogue.same_picture(old, new):
         out.write_bytes(old)  # the same picture, compressed slightly differently
         return False
     return True

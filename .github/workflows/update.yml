@@ -5,9 +5,9 @@
 name: Add new videos
 on:
   schedule:
-    - cron: "17 5 * * *"        # daily: also retitled and removed videos
+    - cron: "17 5 * * *"        # daily: also retitled and removed videos, and changed thumbnails
     - cron: "17 11,17,23 * * *" # new videos only
-    - cron: "47 4 * * 1"        # Mondays: also changed thumbnails
+    - cron: "47 4 * * 1"        # Mondays: the same, and leaves a dated note
   workflow_dispatch:
     inputs:
       options:
@@ -35,8 +35,7 @@ jobs:
           ASKED: ${{ inputs.options }}
         run: |
           case "$CRON" in
-            "17 5 * * *") options=(--full) ;;
-            "47 4 * * 1") options=(--full --thumbs) ;;
+            "17 5 * * *"|"47 4 * * 1") options=(--full --thumbs) ;;
             "") options=(); [[ "$ASKED" == *--full* ]] && options+=(--full); [[ "$ASKED" == *--thumbs* ]] && options+=(--thumbs) ;;
             *) options=() ;;
           esac

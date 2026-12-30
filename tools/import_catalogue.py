@@ -23,6 +23,18 @@ VIDEO = ("id title short_title format kind course year_group papers spec_refs to
 PLAYLIST = "id title description video_ids".split()
 
 
+def same_picture(a, b):
+    """True if two files show the same picture, even if they were compressed differently."""
+    from PIL import Image, ImageChops, ImageStat
+    a, b = (Image.open(io.BytesIO(x)).convert("RGB").resize((320, 180)) for x in (a, b))
+    return max(ImageStat.Stat(ImageChops.difference(a, b)).mean) < 2
+
+
+def early(vid):
+    """Marks a design shown here before YouTube has it. The file is the picture YouTube had at the time."""
+    return ROOT / "data" / "early_thumbs" / f"{vid}.webp"
+
+
 def thumbnail(vid, refresh):
     out = ROOT / "static" / "thumbs" / f"{vid}.webp"
     if out.exists() and not refresh:
@@ -42,7 +54,13 @@ def thumbnail(vid, refresh):
     if crop < h:
         im = im.crop((0, (h - crop) // 2, w, (h + crop) // 2))
     out.parent.mkdir(exist_ok=True)
-    im.resize((640, 360), Image.LANCZOS).save(out, "WEBP", quality=72, method=6)
+    save = io.BytesIO()
+    im.resize((640, 360), Image.LANCZOS).save(save, "WEBP", quality=72, method=6)
+    if early(vid).exists():
+        if same_picture(early(vid).read_bytes(), save.getvalue()):
+            return  # YouTube still has the old picture, so keep the newer one
+        early(vid).unlink()  # YouTube has moved on, so follow it again
+    out.write_bytes(save.getvalue())
 
 
 def save(cat):

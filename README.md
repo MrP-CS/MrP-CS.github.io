@@ -10,7 +10,8 @@ Live at https://mrp-cs.github.io/. Every push to `main` runs `.github/workflows/
 
 - A new video goes live only when its title says exactly where it belongs, for example "… | OCR GCSE Computer Science J277 1.2.4", "… | Year 8 Networks" or "… | GCSE Python #7". Its description supplies the summary, key words, chapters and quiz link.
 - Anything unclear is held in `data/held.json` and stays off the site until a person places it, or marks it `"ignore": true`.
-- Once a day it also follows new titles and hides videos that are no longer public. On Mondays it picks up changed thumbnails.
+- Once a day it also follows new titles and hides videos that are no longer public, and picks up changed thumbnails.
+- To show a design before YouTube has it: copy the current `static/thumbs/ID.webp` to `data/early_thumbs/ID.webp`, then save the new design (640 x 360 webp) over the first. The site keeps it until the picture on YouTube changes, then follows YouTube again.
 - The rebuilt site must pass every check before anything is saved, so a failed run leaves the live site as it was.
 - Not covered: video lengths, new playlists, a changed description on an older video, and new units. Refresh the full catalogue for those.
 - To pause it: Actions, "Add new videos", then "Disable workflow".
