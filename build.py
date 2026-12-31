@@ -145,7 +145,7 @@ def seconds(stamp):
 
 def video_ld(v, desc):
     return {"@context": "https://schema.org", "@type": "VideoObject", "name": v["short_title"], "description": desc,
-            "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v["published_at"],
+            "thumbnailUrl": f"{BASE}thumbs/{v['id']}.webp", "uploadDate": v["published_at"],
             **({"duration": f"PT{v['duration_seconds'] // 60}M{v['duration_seconds'] % 60}S"} if v["duration_seconds"] else {}),
             "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
             "inLanguage": "en-GB", "isAccessibleForFree": True,
@@ -306,8 +306,8 @@ def home():
              "Free computer science videos for Years 7 to 9 and OCR GCSE J277, in teaching order, with a Python course, "
              "exam technique and homework quizzes.", image=TRAILER,
              ld=[{"@context": "https://schema.org", "@type": "WebSite", "name": "Mr P Computer Science", "url": BASE,
-                  "inLanguage": "en-GB"},
-                 {"@context": "https://schema.org", "@type": "Organization", "name": "Mr P Computer Science", "url": BASE,
+                  "alternateName": ["MrPCompSci", "mrp-cs.github.io"], "inLanguage": "en-GB"},
+                 {"@context": "https://schema.org", "@type": "Organization", "name": "Mr P Computer Science", "alternateName": "MrPCompSci", "url": BASE,
                   "logo": BASE + "logo.png", "sameAs": [CHANNEL]}])
 
     def tile(c, small):
@@ -434,7 +434,7 @@ def topic_page(c, t, crumbs):
     path = topic_path(c, t)
     intro = INTROS.get((c, t))
     name = f"{short} {t}" if ks3 else t
-    p = Page(path, f"{name} | KS3 Computing videos" if ks3 else f"{name} | OCR GCSE J277 videos and questions",
+    p = Page(path, f"{name} | KS3 Computing videos" if ks3 else f"{name} | OCR GCSE Computer Science J277",
              clip(f"{plural(len(vids), 'free video')} on {t if ks3 else t[4:].lower()} for "
                   f"{short + ' Computing' if ks3 else 'OCR GCSE Computer Science J277, topic ' + t[:3]}, in order: "
                   + "; ".join(v["short_title"] for v in vids[:3]) + " and more.") if ks3 else
@@ -519,8 +519,10 @@ def watch_pages():
             else:
                 crumbs += [(path, name.split(":")[0])]
                 where = f"GCSE Python episode {v['lesson_number']}" if c == "gcse-python" else "OCR J277 exam technique"
+            tail = (where if whole or c == "gcse-python" else f"{short} Computing, KS3" if c in KS3
+                    else "OCR GCSE Computer Science" if c in PAPERS else "GCSE Computer Science")
             desc = clip(f"{v['summary']} {where}. Free video{', ' + mins(v['duration_seconds']) if v['duration_seconds'] else ''}.") if v["summary"] else f"{v['short_title']}. {where}."
-            p = Page(path_of(v), f"{v['short_title']} | {where}", desc, course=c, crumbs=crumbs, image=v,
+            p = Page(path_of(v), f"{v['short_title']} | {tail}", desc, course=c, crumbs=crumbs, image=v,
                      ld=[video_ld(v, desc)])
             left = p.player(v)
             if v["summary"]:
@@ -753,6 +755,27 @@ def not_found():
                    f'<a class="btn" href="{p.u("videos/")}">Find a video</a><a href="{p.u()}">Go to the home page</a>'), "")
 
 
+def sitemap():
+    """Every page, with its main video described for Google's video results."""
+    main = {path_of(v): v for v in VIDEOS if v["kind"] in ("lesson", "revision")}
+    urls = []
+    for p in sorted(pages):
+        if p and not p.endswith("/"):
+            continue
+        video = ""
+        if (v := main.get(p)):
+            desc = html.unescape(re.search('name="description" content="(.*?)"', pages[p])[1])
+            video = (f"<video:video><video:thumbnail_loc>{BASE}thumbs/{v['id']}.webp</video:thumbnail_loc>"
+                     f"<video:title>{e(v['short_title'])}</video:title><video:description>{e(desc)}</video:description>"
+                     f"<video:player_loc>https://www.youtube-nocookie.com/embed/{v['id']}</video:player_loc>"
+                     + (f"<video:duration>{v['duration_seconds']}</video:duration>" if v["duration_seconds"] else "")
+                     + f"<video:publication_date>{v['published_at']}</video:publication_date></video:video>")
+        urls.append(f"<url><loc>{BASE}{p}</loc>{video}</url>")
+    urls.append(f"<url><loc>{PY}</loc></url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
+
+
 def build(out):
     global VERSION
     VERSION = hashlib.sha256((ROOT / "static/style.css").read_bytes() + (ROOT / "static/site.js").read_bytes()).hexdigest()[:8]
@@ -770,9 +793,7 @@ def build(out):
         target = out / (path + "index.html" if path == "" or path.endswith("/") else path)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, "utf-8", newline="")
-    urls = "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in sorted(pages) if p == "" or p.endswith("/"))
-    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                     f"{urls}<url><loc>{PY}</loc></url>\n</urlset>\n", "utf-8")
+    (out / "sitemap.xml").write_text(sitemap(), "utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", "utf-8")
     (out / ".nojekyll").touch()
     print(f"{sum(p == '' or p.endswith(('/', '.html')) for p in pages)} pages in {out}")
